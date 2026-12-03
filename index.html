@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특허 연구실 — 주판봇과 초파리의 특허 만담</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="안상선 박사가 단독 또는 M-Robo 연구진 대표로 개발한 특허 5건을 주판봇과 초파리 연구원의 만담과 움직이는 대시보드로 쉽게 소개합니다.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;
+--stain:#9b3fb5;--gfp:#13733a;--eye:#c9302c;--amber:#a35c00;--info:#1e55c8;
+--stain-soft:#f6ecfa;--gfp-soft:#e7f5ec;--eye-soft:#fcebea;--amber-soft:#fdf3e1;--info-soft:#e6eefb;
+--c-doc:#7a3fd6;--c-asst:#c42a6e;--c-fly:#c93030;--c-robo:#0b7a86;--c-sia:#5a5a6e;--c-moa:#93651a;--c-x:#3d3550;
+--accent:#13733a;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:hidden}
+h1,h2,h3,h4,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+nav.top{position:fixed;top:0;left:0;right:0;height:54px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px;padding:0 14px;overflow-x:auto;white-space:nowrap}
+nav.top b{margin-right:8px;font-size:15px}nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 8px;border-radius:6px}nav.top a:hover{background:var(--panel2);color:var(--text)}
+#prog{position:fixed;top:54px;left:0;height:3px;background:var(--accent);width:0;z-index:51}
+main{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{padding:86px 0 24px;position:relative}
+header.hero::before{content:"";position:absolute;right:0;top:40px;width:min(420px,70%);height:320px;background:radial-gradient(circle at 70% 30%,rgba(19,115,58,.10),transparent 65%);pointer-events:none}
+.kicker{font-size:14px;color:var(--muted);font-weight:500}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.25;margin:6px 0 10px}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:0}
+h3{font-size:19px;margin:28px 0 8px}h4{margin:0 0 8px;font-size:16px}
+.sub{font-size:18px;color:var(--muted);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:3px 10px}
+.chip.g{background:var(--gfp-soft);border-color:#b8dcc4;color:var(--gfp)}.chip.a{background:var(--amber-soft);border-color:#ecd3a5;color:var(--amber)}
+.chip.i{background:var(--info-soft);border-color:#bccdf0;color:var(--info)}
+section.level{padding:44px 0 44px;border-top:1px solid var(--rule);margin-top:44px}
+.lvhead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hex{flex:0 0 auto;width:46px;height:52px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.ltag{display:inline-block;margin-top:4px;font-size:13px;color:var(--muted);background:var(--panel2);border-radius:6px;padding:1px 8px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:18px 0;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+.ptitle{color:var(--info);font-weight:700;margin-bottom:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.glabel{font-size:14px;color:var(--muted)}
+.val{font-variant-numeric:tabular-nums;font-size:14px;min-width:42px;font-weight:600}
+.bt{font:inherit;font-size:14px;border:1px solid var(--rule);background:#fff;color:var(--text);border-radius:8px;padding:5px 12px;cursor:pointer}
+.bt:hover{background:var(--panel2)}.bt.primary,.bt[aria-pressed="true"].tog{background:var(--gfp);border-color:var(--gfp);color:#fff}
+input[type=range]{accent-color:var(--gfp);width:150px}
+:focus-visible{outline:3px solid #e8b100;outline-offset:2px}
+.cwrap{overflow-x:auto;margin:8px 0}canvas.wide{display:block;width:100%;min-width:680px;background:#fff;border:1px solid var(--rule);border-radius:10px;touch-action:pan-y}
+.stage canvas.wide{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+.insight{background:#fff;border-left:4px solid var(--info);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:15px;min-height:1.8em}
+.say{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.say img.who{width:64px;height:64px;flex:0 0 64px;border-radius:12px;border:2px solid var(--rule);background:#fff;object-fit:contain}
+.say .name{font-size:14px}.say p{margin:2px 0 0;background:#fff;border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.say[data-who=doc] img{border-color:var(--c-doc)}.say[data-who=doc] .name{color:var(--c-doc)}
+.say[data-who=asst] img{border-color:var(--c-asst)}.say[data-who=asst] .name{color:var(--c-asst)}
+.say[data-who=fly] img{border-color:var(--c-fly)}.say[data-who=fly] .name{color:var(--c-fly)}
+.say[data-who=robo] img{border-color:var(--c-robo)}.say[data-who=robo] .name{color:var(--c-robo)}
+.say[data-who=sia] img{border-color:var(--c-sia)}.say[data-who=sia] .name{color:var(--c-sia)}
+.say[data-who=moa] img{border-color:var(--c-moa)}.say[data-who=moa] .name{color:var(--c-moa)}
+.say[data-who^=x] img{border-color:var(--c-x)}.say[data-who^=x] .name{color:var(--c-x)}
+.talk{background:var(--panel);border:1px dashed var(--rule);border-radius:12px;padding:8px 14px;margin:16px 0}
+.talk::before{content:"무대 위 만담";display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.wm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.why,.mbox{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:#fff}
+.why{border-top:4px solid var(--gfp)}.why h4{color:var(--gfp)}.mbox{border-top:4px solid var(--c-asst)}.mbox h4{color:var(--c-asst)}
+.why p,.mbox p{margin:6px 0}
+.easy{background:var(--gfp-soft);border-radius:8px;padding:6px 10px;font-size:15px}
+.eq{font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:600;overflow-x:auto}
+.eq b{color:var(--gfp)}.eq em{color:var(--stain);font-style:normal}.eq i{color:var(--amber);font-style:normal}
+table.tb{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}table.tb th,table.tb td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}table.tb th{background:var(--panel2)}
+.tw{overflow-x:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pc{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;background:#fff}.pc p{margin:6px 0 0}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}.tag.fly{background:var(--eye-soft);color:var(--eye)}.tag.nn{background:var(--stain-soft);color:var(--stain)}
+.explain{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:12px 16px;margin:14px 0}.explain h4{color:var(--amber)}
+.explain p{margin:10px 0}
+.lim{background:var(--eye-soft);border-left:4px solid var(--eye);border-radius:8px;padding:10px 16px;margin:14px 0}.lim h4{color:var(--eye)}.lim p{margin:4px 0}
+.aicheck{background:var(--info-soft);border:1px solid #bccdf0;border-radius:10px;padding:12px 16px;margin:14px 0}.aicheck h4{color:var(--info)}
+.three{background:var(--gfp-soft);border:1px solid #b8dcc4;border-radius:14px;padding:16px 20px;margin:20px 0}
+.three h3{margin:0 0 6px;color:var(--gfp)}.three ol{margin:6px 0 6px 0;padding-left:22px}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ccard{display:flex;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px;background:#fff}
+.ccard img{width:56px;height:56px;object-fit:contain}.ccard b{display:block}.ccard span{font-size:13px;color:var(--muted);line-height:1.5}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.flow span.s{border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font-size:14px;background:#fff;cursor:pointer}
+.flow span.s.on{background:var(--gfp);color:#fff;border-color:var(--gfp)}.flow span.s.done{background:var(--gfp-soft);border-color:#b8dcc4}
+.flow i{color:var(--muted);font-style:normal}
+.claimmap{display:grid;grid-template-columns:1fr;gap:8px}
+.cl{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.cl b{flex:0 0 auto;color:var(--info)}.cl a{font-size:13px;margin-left:auto;flex:0 0 auto}
+.duel{border:2px solid var(--rule);border-radius:14px;padding:16px;background:#fff}
+.duelhead{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.duelhead img{width:96px;height:96px;object-fit:contain}.duelhead .vs{font-weight:700;font-size:28px;color:var(--eye)}
+
+.verdict{margin-top:12px;border-radius:10px;padding:10px 14px;background:var(--panel2);font-weight:600;min-height:2em}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.score div{border:1px solid var(--rule);border-radius:10px;padding:8px;text-align:center}.score b{font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.quiz{background:var(--info-soft);border:1px solid #bccdf0;border-radius:12px;padding:12px 16px;margin:16px 0}
+.quiz .q{font-weight:600;color:var(--info)}.quiz .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.quiz .opts button{text-align:left}.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;border:0;padding:4px 0;background:none}.quiz.done .why{display:block}
+.codefold{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:12px 0;background:#fff}.codefold summary{cursor:pointer;color:var(--muted);font-size:14px}
+.codefold ul{list-style:none;padding:0;margin:8px 0}.codefold li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0;border-bottom:1px dashed var(--rule)}.codefold code{font-size:13px;background:var(--panel2);padding:1px 6px;border-radius:4px}.codefold li span{font-size:14px;color:var(--muted)}
+.jt{border-bottom:2px dotted var(--amber);cursor:help}
+#tip{position:absolute;z-index:60;max-width:300px;background:#fff;border:1px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(22,33,43,.12);display:none;line-height:1.6}
+.stage{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px 12px;margin:16px 0}
+.stline{min-height:76px;margin:6px 0}
+.stline .say{margin:4px 0}
+.note{font-size:13px;color:var(--muted)}
+.stamp{display:inline-block;font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 6px;margin-left:6px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.art{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-height:120px;font-size:15px}
+.art h5{margin:0 0 6px;font-size:17px}
+.mono{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--rule);margin-top:60px;padding:24px 0 60px;color:var(--muted);font-size:14px}
+.spacer{height:10px}
+@media(max-width:860px){.wm,.pair,.twocol{grid-template-columns:1fr}.cast{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cast{grid-template-columns:1fr}main{padding:0 14px}section.level{padding:32px 0;margin-top:32px}.say img.who{width:52px;height:52px;flex-basis:52px}.duelhead img{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.pcard{display:flex;gap:16px;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:14px 0;text-decoration:none;color:var(--text);background:#fff}
+.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
+.hexn{flex:0 0 auto;width:52px;height:58px;display:grid;place-items:center;background:var(--gfp);color:#fff;font-weight:700;font-size:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head><body><div id="prog"></div><main>
+<header class="hero"><div class="kicker">ahnboat 연구실 · 특허 연구실</div><h1>주판봇과 초파리의 특허 만담</h1>
+<p class="sub">박사가 단독으로, 또는 M-Robo 연구진의 대표로 함께 개발한 특허 다섯 건을 쉽게 풀어 봅니다. 주판봇이 큰소리치면 초파리 연구원이 짚고, 하루·시아·모아가 묻고, 박사가 진행합니다. 방청석의 X1~X3도 함께해요.</p>
+<div class="chips"><span class="chip g">등록 2건</span><span class="chip i">공개 3건</span><span class="chip a">움직이는 대시보드 25개 이상</span><span class="chip">코드·수식 몰라도 됨</span></div></header>
+<div class="three"><h3>처음 오신 분께</h3><ol><li>무대마다 <b>만담 → 왜 필요했나 → 큰 그림(움직이는 블록도) → 단계별 실험 → 청구항 지도 → 대결</b> 순서입니다.</li>
+<li>수식은 하루가 대신 묻고, 작은 숫자로 한 번 같이 풀어 봅니다.</li><li>공개특허는 출원 내용이 공개된 단계로, 권리가 생긴 것은 아닙니다. 현재 상태는 KIPRIS에서 확인하세요.</li></ol></div>
+<a class="pcard" href="01_stock_article_robot/index.html"><span class="hexn">01</span><div><span class="chip g">등록특허 10-2135712</span> <span class="chip">출원 2017-12-29 · 등록 2020-07-14</span><h3>기사가 되는 공시, 버려지는 공시</h3><p class="t">주식 기사 생성 장치 및 방법</p><p>명성·이벤트·시장 파급력·테마 지수로 평가 지수를 만들어 중요한 공시만 기사로 쓰는 로봇 저널리즘.</p><p class="note">배우는 수학: 평가 지수 · 순위 점수 · 변화율 · 기준선 · 특허권자 (주)엠로보 · 발명자 안상선(단독)</p></div></a><a class="pcard" href="02_crypto_robot_journalism/index.html"><span class="hexn">02</span><div><span class="chip i">공개특허 10-2019-0134874</span> <span class="chip">출원 2018-04-30 · 공개 2019-12-05</span><h3>뉴스 반응으로 코인의 흔들림을 읽다</h3><p class="t">로봇 저널리즘을 이용한 암호 화폐의 분석 뉴스 콘텐츠 서비스 시스템과 그 서비스 방법</p><p>봇이 뉴스·댓글·거래소 가격을 모아 단순 빈도 → N-gram 동시 출현 → 키워드 연결망으로 변동성 설명 지표를 만들고 기사를 자동 작성.</p><p class="note">배우는 수학: 상대도수 · 조건부 확률 · 연결망 · 상관계수 · 출원인 안상선 · 발명자 안상선 외 5명</p></div></a><a class="pcard" href="03_blockchain_anomaly/index.html"><span class="hexn">03</span><div><span class="chip g">등록특허 10-2555652</span> <span class="chip">출원 2018-11-29 · 등록 2023-07-11</span><h3>블록체인 마을의 야간 경비원</h3><p class="t">블록체인 데이터의 모니터링을 통한 이상징후 탐지시스템 및 방법</p><p>노드별 생성량·생성 소요시간·사용량 패턴을 기록하고, 특이점에서 임계값을 넘으면 이상 징후로 보고 모든 노드에 보안 위험 메시지를 보낸다.</p><p class="note">배우는 수학: 평균 · 표준편차 · 임계값 · 오경보와 놓침 · 특허권자·발명자 안상선(단독)</p></div></a><a class="pcard" href="04_solar_heatwave/index.html"><span class="hexn">04</span><div><span class="chip i">공개특허 10-2020-0064428</span> <span class="chip">출원 2018-11-29 · 공개 2020-06-08</span><h3>햇빛 발전소가 알려 주는 폭염</h3><p class="t">태양광 데이터를 이용한 폭염피해 예측 시스템 및 방법</p><p>태양광 발전량으로 폭염 강도를 계산하고 지역 특징·기상과 합쳐 Y = f(X1, X2, X3) 피해를 예측, 색깔 지도와 버튼형 챗봇으로 알린다.</p><p class="note">배우는 수학: 0~100점 맞추기 · 가중 합 · 일차식 · 조건문 · 출원인 (주)엠로보 · 발명자 안상선 외 5명</p></div></a><a class="pcard" href="05_image_recommend/index.html"><span class="hexn">05</span><div><span class="chip i">공개특허 10-2022-0070170</span> <span class="chip">출원 2021-05-10 · 공개 2022-05-30</span><h3>"수출 급감"에 오르는 그래프는 안 돼요</h3><p class="t">이미지 추천 방법, 장치, 컴퓨터 판독 가능한 기록매체 및 컴퓨터 프로그램</p><p>키워드와 긍정·부정 방향성 단어를 함께 뽑아 정보 행렬로 이미지 후보를 고르고, 유해 이미지를 거르고 크기를 맞추며, 사용자 선택으로 가중치를 높인다.</p><p class="note">배우는 수학: 부호 있는 덧셈 · 교집합 · 비율 · 거듭제곱 · 출원인 (주)엠로보 · 발명자 6명(안상선 포함)</p></div></a>
+<footer><p>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · (주)M-Robo 대표</p><p class="note">숫자 예시는 설명용 모형이며 투자 권유·법률 의견이 아닙니다. 캐릭터 그림: 연구실 캐릭터 팩 lab4 1.4 · 동작 팩 fight 1.2.</p></footer>
+</main><script>(function(){var p=document.getElementById('prog');function u(){var h=document.documentElement;p.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'}addEventListener('scroll',u,{passive:true});u()})();</script></body></html>
