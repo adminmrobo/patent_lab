@@ -103,6 +103,7 @@ table.tb{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}table.t
 .stline{min-height:76px;margin:6px 0}
 .stline .say{margin:4px 0}
 .note{font-size:13px;color:var(--muted)}
+figure.cover,figure.scene{margin:0 0 16px}figure.cover img,figure.scene img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--rule)}figure.scene{max-width:720px;margin:0 auto 16px}
 .stamp{display:inline-block;font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 6px;margin-left:6px}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .art{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-height:120px;font-size:15px}
@@ -115,7 +116,7 @@ footer{border-top:1px solid var(--rule);margin-top:60px;padding:24px 0 60px;colo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .pcard{display:flex;gap:16px;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:14px 0;text-decoration:none;color:var(--text);background:#fff}
-.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
+.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard img.th{flex:0 0 220px;width:220px;height:124px;object-fit:cover;border-radius:10px;border:1px solid var(--rule)}@media(max-width:640px){.pcard{flex-direction:column}.pcard img.th{width:100%;height:auto;flex-basis:auto}}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
 .hexn{flex:0 0 auto;width:52px;height:58px;display:grid;place-items:center;background:var(--gfp);color:#fff;font-weight:700;font-size:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 </style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --></head><body><div id="prog"></div><main>
 <header class="hero"><div class="kicker">ahnboat 연구실 · 특허 연구실</div><h1>주판봇과 초파리의 특허 만담</h1>

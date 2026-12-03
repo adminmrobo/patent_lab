@@ -38,6 +38,6 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 - 공개특허 3건은 **공개 공보 기준**으로 설명했습니다. 등록 여부 등 현재 상태는 KIPRIS에서 확인하세요.
 - 페이지 속 회사·코인·거래소·도시·기사 제목과 숫자는 원문에 적힌 통계(04번 [0046])를 빼고 모두 가상입니다. 투자 권유나 법률 의견이 아닙니다.
 - 공보에 적힌 발명자 주소 등 개인 정보는 옮기지 않았습니다.
-- 표지 그림은 아직 없습니다. 폴더마다 `IMG_spec.md`의 지시문으로 받아 `cover/` 폴더에 넣으면 됩니다.
+- 표지·대결 장면 그림은 `python3 tools/gen_images.py`(OpenAI GPT 이미지 API, `OPENAI_API_KEY` 필요)로 만들고, `python3 tools/build.py && python3 tools/meta_build.py`로 페이지에 반영합니다. 지시문은 폴더마다 `IMG_spec.md`에 있습니다.
 
 글 · 안상선 (https://adminmrobo.github.io/who_am_i/who_am_i.html) · (주)M-Robo 대표

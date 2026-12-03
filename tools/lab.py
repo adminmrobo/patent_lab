@@ -187,6 +187,7 @@ table.tb{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}table.t
 .stline{min-height:76px;margin:6px 0}
 .stline .say{margin:4px 0}
 .note{font-size:13px;color:var(--muted)}
+figure.cover,figure.scene{margin:0 0 16px}figure.cover img,figure.scene img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--rule)}figure.scene{max-width:720px;margin:0 auto 16px}
 .stamp{display:inline-block;font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 6px;margin-left:6px}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .art{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-height:120px;font-size:15px}
@@ -323,6 +324,13 @@ DEFAULT_CAST = [
 def build(P, out_path):
     sprites = vendor('sprites.js'); motion = vendor('motion.js'); kgx = vendor('kgx.js')
     meta = P['meta']
+    folder = os.path.dirname(out_path)
+    body = P['body']
+    has_cover = os.path.exists(os.path.join(folder, 'cover', 'cover_1600.webp'))
+    if has_cover:
+        body = body.replace('<header class="hero" id="top">', '<header class="hero" id="top"><figure class="cover"><img src="cover/cover_1600.webp" width="1600" height="900" alt="%s 표지: 연구실 무대 위 주판봇과 초파리 연구원의 만담" fetchpriority="high"></figure>' % esc(P['title'].split(' — ')[0]), 1)
+    if os.path.exists(os.path.join(folder, 'cover', 'scene_duel_1200.webp')):
+        body = body.replace('<div class="duel" id="duelbox">', '<figure class="scene"><img src="cover/scene_duel_1200.webp" width="1200" height="800" loading="lazy" alt="대결 장면: 주판봇과 초파리 연구원이 퀴즈 무대에서 맞서고 박사가 심판을 본다"></figure><div class="duel" id="duelbox">', 1)
     head_meta = [
         '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">',
         '<meta name="description" content="%s">' % esc(P['desc']),
@@ -336,7 +344,7 @@ def build(P, out_path):
         '<meta name="dc.creator" content="%s">' % AUTHOR,
         '<meta name="dc.date" content="%s">' % meta['date'],
         '<meta name="dc.language" content="ko">',
-    ]
+    ] + (['<meta property="og:image" content="cover/cover_1600.webp">', '<meta name="twitter:card" content="summary_large_image">'] if has_cover else [])
     nav = ''.join('<a href="#%s">%s</a>' % (a, b) for a, b in P['nav'])
     foot = ('<footer><p>글 · %s (<a href="%s">%s</a>) · %s</p>'
             '<p>%s</p><p class="note">캐릭터 그림: 연구실 캐릭터 팩 lab4 1.4 · 동작 팩 fight 1.2 (adminmrobo/fruitfly-lab-expressions). '
@@ -376,7 +384,7 @@ Cast.fill();
 <script>%(kgx)s</script>
 </body></html>''' % {
         'title': esc(P['title']), 'meta': '\n'.join(head_meta), 'css': CSS, 'pxfix': PXFIX, 'num': P['num'], 'nav': nav,
-        'body': P['body'], 'foot': foot,
+        'body': body, 'foot': foot,
         'kg': json.dumps(P['kg'], ensure_ascii=False), 'refs': json.dumps(P['refs'], ensure_ascii=False),
         'pmeta': json.dumps(meta, ensure_ascii=False),
         'sprites': sprites, 'motion': motion, 'engine': ENGINE, 'js': P['js'],

@@ -15,14 +15,16 @@ P=[
  ('05_image_recommend','05','"수출 급감"에 오르는 그래프는 안 돼요','이미지 추천 방법, 장치, 컴퓨터 판독 가능한 기록매체 및 컴퓨터 프로그램','공개특허 10-2022-0070170','출원 2021-05-10 · 공개 2022-05-30','출원인 (주)엠로보 · 발명자 6명(안상선 포함)','키워드와 긍정·부정 방향성 단어를 함께 뽑아 정보 행렬로 이미지 후보를 고르고, 유해 이미지를 거르고 크기를 맞추며, 사용자 선택으로 가중치를 높인다.','부호 있는 덧셈 · 교집합 · 비율 · 거듭제곱',
   '주판봇이 위로 오르는 화살표 그래프 액자를 내밀고, 초파리 연구원이 아래로 내려가는 화살표 액자를 들어 보이며, 둘 사이에 신문 한 장(글자 없음, 아래 화살표 기호만)이 놓인 장면. 옆에 액자들이 진열된 그림 선반.'),
 ]
-cards=''.join('<a class="pcard" href="%s/index.html"><span class="hexn">%s</span><div><span class="chip %s">%s</span> <span class="chip">%s</span><h3>%s</h3><p class="t">%s</p><p>%s</p><p class="note">배우는 수학: %s · %s</p></div></a>'%(f,n,'g' if '등록' in k else 'i',k,d,h,t,s,m,w) for f,n,h,t,k,d,w,s,m,_ in P)
+def th(f):
+    return '<img class="th" src="%s/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt="">'%f if os.path.exists(os.path.join(ROOT,f,'cover','thumb_640.webp')) else '<span class="hexn">%s</span>'%f[:2]
+cards=''.join('<a class="pcard" href="%s/index.html">%s<div><span class="chip %s">%s</span> <span class="chip">%s</span><h3>%s</h3><p class="t">%s</p><p>%s</p><p class="note">배우는 수학: %s · %s</p></div></a>'%(f,th(f),'g' if '등록' in k else 'i',k,d,h,t,s,m,w) for f,n,h,t,k,d,w,s,m,_ in P)
 idx='''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>특허 연구실 — 주판봇과 초파리의 특허 만담</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta name="description" content="안상선 박사가 단독 또는 M-Robo 연구진 대표로 개발한 특허 5건을 주판봇과 초파리 연구원의 만담과 움직이는 대시보드로 쉽게 소개합니다.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>%s
 .pcard{display:flex;gap:16px;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:14px 0;text-decoration:none;color:var(--text);background:#fff}
-.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
+.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard img.th{flex:0 0 220px;width:220px;height:124px;object-fit:cover;border-radius:10px;border:1px solid var(--rule)}@media(max-width:640px){.pcard{flex-direction:column}.pcard img.th{width:100%%;height:auto;flex-basis:auto}}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
 .hexn{flex:0 0 auto;width:52px;height:58px;display:grid;place-items:center;background:var(--gfp);color:#fff;font-weight:700;font-size:18px;clip-path:polygon(50%% 0,100%% 25%%,100%% 75%%,50%% 100%%,0 75%%,0 25%%)}
 </style>%s</head><body><div id="prog"></div><main>
 <header class="hero"><div class="kicker">ahnboat 연구실 · 특허 연구실</div><h1>주판봇과 초파리의 특허 만담</h1>
@@ -72,7 +74,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 - 공개특허 3건은 **공개 공보 기준**으로 설명했습니다. 등록 여부 등 현재 상태는 KIPRIS에서 확인하세요.
 - 페이지 속 회사·코인·거래소·도시·기사 제목과 숫자는 원문에 적힌 통계(04번 [0046])를 빼고 모두 가상입니다. 투자 권유나 법률 의견이 아닙니다.
 - 공보에 적힌 발명자 주소 등 개인 정보는 옮기지 않았습니다.
-- 표지 그림은 아직 없습니다. 폴더마다 `IMG_spec.md`의 지시문으로 받아 `cover/` 폴더에 넣으면 됩니다.
+- 표지·대결 장면 그림은 `python3 tools/gen_images.py`(OpenAI GPT 이미지 API, `OPENAI_API_KEY` 필요)로 만들고, `python3 tools/build.py && python3 tools/meta_build.py`로 페이지에 반영합니다. 지시문은 폴더마다 `IMG_spec.md`에 있습니다.
 
 글 · %s (%s) · %s
 '''%(AUTHOR,rows,AUTHOR,AUTHOR_SITE,AFFIL)
