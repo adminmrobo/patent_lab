@@ -17,6 +17,7 @@ P=[
 ]
 def th(f):
     return '<img class="th" src="%s/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt="">'%f if os.path.exists(os.path.join(ROOT,f,'cover','thumb_640.webp')) else '<span class="hexn">%s</span>'%f[:2]
+PROD='<a class="pcard" href="06_virtual_product_robonewsroom/index.html" style="border:2px solid var(--amber)"><span class="hexn" style="background:var(--amber)">06</span><div><span class="chip a">가상 제품</span> <span class="chip">특허 5건 결합</span><h3>특허 다섯 건이 한 제품이 되면 — 로보 뉴스룸</h3><p class="t">가상 서비스 운영 화면 · 시스템 구성도 · 특허 대응표 · 머신러닝/딥러닝 설계도</p><p>다섯 특허를 모듈로 묶은 가상 데이터 뉴스 서비스를 움직이는 대시보드로 돌려 보고, 모델 자리마다 <b>딥러닝 설계도면 연구실 01</b>의 도면으로 이어 갑니다.</p><p class="note">원문 근거와 제품 설계 선택을 나눠 표시 · 실제 출시 제품 아님</p></div></a>'
 cards=''.join('<a class="pcard" href="%s/index.html">%s<div><span class="chip %s">%s</span> <span class="chip">%s</span><h3>%s</h3><p class="t">%s</p><p>%s</p><p class="note">배우는 수학: %s · %s</p></div></a>'%(f,th(f),'g' if '등록' in k else 'i',k,d,h,t,s,m,w) for f,n,h,t,k,d,w,s,m,_ in P)
 idx='''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>특허 연구실 — 주판봇과 초파리의 특허 만담</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
@@ -33,8 +34,9 @@ idx='''<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="vi
 <div class="three"><h3>처음 오신 분께</h3><ol><li>무대마다 <b>만담 → 왜 필요했나 → 큰 그림(움직이는 블록도) → 단계별 실험 → 청구항 지도 → 대결</b> 순서입니다.</li>
 <li>수식은 하루가 대신 묻고, 작은 숫자로 한 번 같이 풀어 봅니다.</li><li>공개특허는 출원 내용이 공개된 단계로, 권리가 생긴 것은 아닙니다. 현재 상태는 KIPRIS에서 확인하세요.</li></ol></div>
 %s
+<h2 style="margin-top:40px">특별 무대</h2>%s
 <footer><p>글 · %s (<a href="%s">%s</a>) · %s</p><p class="note">숫자 예시는 설명용 모형이며 투자 권유·법률 의견이 아닙니다. 캐릭터 그림: 연구실 캐릭터 팩 lab4 1.4 · 동작 팩 fight 1.2.</p></footer>
-</main><script>(function(){var p=document.getElementById('prog');function u(){var h=document.documentElement;p.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%%'}addEventListener('scroll',u,{passive:true});u()})();</script></body></html>'''%(CSS,PXFIX,cards,AUTHOR,AUTHOR_SITE,AUTHOR_SITE,AFFIL)
+</main><script>(function(){var p=document.getElementById('prog');function u(){var h=document.documentElement;p.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%%'}addEventListener('scroll',u,{passive:true});u()})();</script></body></html>'''%(CSS,PXFIX,cards,PROD,AUTHOR,AUTHOR_SITE,AUTHOR_SITE,AFFIL)
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(idx)
 
 rows='\n'.join('| %s | [%s](%s/index.html) | %s | %s | %s |'%(n,h,f,t,k,d) for f,n,h,t,k,d,w,s,m,_ in P)
@@ -50,7 +52,7 @@ readme='''# 특허 연구실 — 주판봇과 초파리의 특허 만담
 |---|---|---|---|---|
 %s
 
-시작 페이지: [index.html](index.html)
+특별 무대: [06 가상 제품 「로보 뉴스룸」](06_virtual_product_robonewsroom/index.html) — 특허 5건을 묶은 가상 서비스의 운영 대시보드와 설계도 3장(시스템 구성도·특허 대응표·머신러닝/딥러닝 설계도). 모델 자리마다 [딥러닝 설계도면 연구실 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/) 도면으로 연결됩니다.\n\n시작 페이지: [index.html](index.html)
 
 ## 폴더 구성
 

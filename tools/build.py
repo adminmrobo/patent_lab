@@ -3,7 +3,7 @@
 import sys, os, importlib
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,os.path.join(HERE,'pages'))
 import lab
-which=sys.argv[1:] or ['01','02','03','04','05']
+which=sys.argv[1:] or ['01','02','03','04','05','06']
 for n in which:
     try: m=importlib.import_module('p'+n)
     except ModuleNotFoundError: print('skip',n); continue

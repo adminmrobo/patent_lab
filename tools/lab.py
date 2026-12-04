@@ -326,6 +326,10 @@ def build(P, out_path):
     meta = P['meta']
     folder = os.path.dirname(out_path)
     body = P['body']
+    if P['num'] in ('01','02','03','04','05'):
+        body = body + ('<section class="level" id="product"><div class="lvhead"><span class="hex">P</span><div><h2>이 특허가 제품이 되면</h2><span class="ltag">가상 서비스 「로보 뉴스룸」</span></div></div>'
+            '<div class="explain"><h4>다음 무대로</h4><p>이 특허는 다섯 특허를 묶은 가상 서비스 「로보 뉴스룸」의 한 모듈이 됩니다. 운영 화면에서 움직이는 모습과, 어느 청구항이 어느 부품이 되었는지 설계도로 확인해 보세요.</p>'
+            '<p><a href="../06_virtual_product_robonewsroom/index.html#bp1">시스템 구성도 보기 →</a> · <a href="../06_virtual_product_robonewsroom/index.html#bp2">특허 대응표 보기 →</a> · <a href="../06_virtual_product_robonewsroom/index.html#bp3">머신러닝·딥러닝 설계도 보기 →</a></p></div></section>')
     has_cover = os.path.exists(os.path.join(folder, 'cover', 'cover_1600.webp'))
     if has_cover:
         body = body.replace('<header class="hero" id="top">', '<header class="hero" id="top"><figure class="cover"><img src="cover/cover_1600.webp" width="1600" height="900" alt="%s 표지: 연구실 무대 위 주판봇과 초파리 연구원의 만담" fetchpriority="high"></figure>' % esc(P['title'].split(' — ')[0]), 1)
