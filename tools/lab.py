@@ -331,10 +331,12 @@ def build(P, out_path):
             '<div class="explain"><h4>다음 무대로</h4><p>이 특허는 다섯 특허를 묶은 가상 서비스 「로보 뉴스룸」의 한 모듈이 됩니다. 운영 화면에서 움직이는 모습과, 어느 청구항이 어느 부품이 되었는지 설계도로 확인해 보세요.</p>'
             '<p><a href="../06_virtual_product_robonewsroom/index.html#bp1">시스템 구성도 보기 →</a> · <a href="../06_virtual_product_robonewsroom/index.html#bp2">특허 대응표 보기 →</a> · <a href="../06_virtual_product_robonewsroom/index.html#bp3">머신러닝·딥러닝 설계도 보기 →</a></p></div></section>')
     has_cover = os.path.exists(os.path.join(folder, 'cover', 'cover_1600.webp'))
+    altf = os.path.join(folder, 'cover', 'alt.json')
+    ALT = json.load(open(altf, encoding='utf-8')) if os.path.exists(altf) else {}
     if has_cover:
-        body = body.replace('<header class="hero" id="top">', '<header class="hero" id="top"><figure class="cover"><img src="cover/cover_1600.webp" width="1600" height="900" alt="%s 표지: 연구실 무대 위 주판봇과 초파리 연구원의 만담" fetchpriority="high"></figure>' % esc(P['title'].split(' — ')[0]), 1)
+        body = body.replace('<header class="hero" id="top">', '<header class="hero" id="top"><figure class="cover"><img src="cover/cover_1600.webp" width="1600" height="900" alt="%s" fetchpriority="high"></figure>' % esc(ALT.get('cover', P['title'].split(' — ')[0] + ' 표지: 연구실 무대 위 주판봇과 초파리 연구원의 만담')), 1)
     if os.path.exists(os.path.join(folder, 'cover', 'scene_duel_1200.webp')):
-        body = body.replace('<div class="duel" id="duelbox">', '<figure class="scene"><img src="cover/scene_duel_1200.webp" width="1200" height="800" loading="lazy" alt="대결 장면: 주판봇과 초파리 연구원이 퀴즈 무대에서 맞서고 박사가 심판을 본다"></figure><div class="duel" id="duelbox">', 1)
+        body = body.replace('<div class="duel" id="duelbox">', '<figure class="scene"><img src="cover/scene_duel_1200.webp" width="1200" height="800" loading="lazy" alt="%s"></figure><div class="duel" id="duelbox">' % esc(ALT.get('duel', '대결 장면: 주판봇과 초파리 연구원이 퀴즈 무대에서 맞서고 박사가 심판을 본다')), 1)
     head_meta = [
         '<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">',
         '<meta name="description" content="%s">' % esc(P['desc']),
@@ -348,7 +350,7 @@ def build(P, out_path):
         '<meta name="dc.creator" content="%s">' % AUTHOR,
         '<meta name="dc.date" content="%s">' % meta['date'],
         '<meta name="dc.language" content="ko">',
-    ] + (['<meta property="og:image" content="cover/cover_1600.webp">', '<meta name="twitter:card" content="summary_large_image">'] if has_cover else [])
+    ] + (['<meta property="og:image" content="https://adminmrobo.github.io/patent_lab/%s/cover/cover_1600.webp">' % os.path.basename(os.path.normpath(folder)), '<meta name="twitter:card" content="summary_large_image">'] if has_cover else [])
     nav = ''.join('<a href="#%s">%s</a>' % (a, b) for a, b in P['nav'])
     foot = ('<footer><p>글 · %s (<a href="%s">%s</a>) · %s</p>'
             '<p>%s</p><p class="note">캐릭터 그림: 연구실 캐릭터 팩 lab4 1.4 · 동작 팩 fight 1.2 (adminmrobo/fruitfly-lab-expressions). '
