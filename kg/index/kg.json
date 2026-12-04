@@ -1,0 +1,1052 @@
+{
+ "version": "1.0",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:concept/patent",
+   "type": "Concept",
+   "label": {
+    "ko": "특허",
+    "en": "patent"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "박사가 단독으로, 또는 M-Robo 연구진의 대표로 함께 개발한 발명을 권리로 출원·등록한 것으로, 이 시리즈가 다섯 건을 쉽게 풀어 본다."
+   },
+   "match": [],
+   "domain": [
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/registered-patent",
+   "type": "Concept",
+   "label": {
+    "ko": "등록특허",
+    "en": "registered patent"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "심사를 거쳐 등록되어 권리가 생긴 특허로, 이 시리즈에는 2건(10-2135712, 10-2555652)이 있다."
+   },
+   "match": [],
+   "domain": [
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/published-patent-application",
+   "type": "Concept",
+   "label": {
+    "ko": "공개특허",
+    "en": "published patent application"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "출원 내용이 공개된 단계로, 권리가 생긴 것은 아니며 현재 상태는 KIPRIS에서 확인한다."
+   },
+   "match": [],
+   "domain": [
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/patent-claim-map",
+   "type": "Concept",
+   "label": {
+    "ko": "청구항 지도",
+    "en": "patent claim map"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "각 무대에서 특허 청구항의 요소를 정리해 보여 주는 단계."
+   },
+   "match": [],
+   "domain": [
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:metric/value-index",
+   "type": "Metric",
+   "label": {
+    "ko": "평가 지수",
+    "en": "evaluation value"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "명성·이벤트·시장 파급력·테마 지수를 합쳐 데이터의 중요도를 나타낸 점수."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "fin",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/threshold-filtering",
+   "type": "Method",
+   "label": {
+    "ko": "기준선 필터링",
+    "en": "threshold filtering"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "점수가 기준선을 넘은 항목만 남기는 거르기."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:method/robot-journalism",
+   "type": "Method",
+   "label": {
+    "ko": "로봇 저널리즘",
+    "en": "robot journalism"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "컴퓨터 소프트웨어로 기사를 자동으로 생성하는 기술."
+   },
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:concept/rank-score",
+   "type": "Concept",
+   "label": {
+    "ko": "순위 점수",
+    "en": "rank-based score"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "단위가 다른 값을 순위로 바꾸어 같은 잣대로 만드는 방법."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/ngram-cooccurrence",
+   "type": "Method",
+   "label": {
+    "ko": "확률 빈도(N-gram) 분석",
+    "en": "n-gram co-occurrence"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "단어가 함께 나오거나 붙어 나오는 비율로 짝을 찾는 분석."
+   },
+   "family": "math",
+   "altLabel": {
+    "ko": [
+     "N-gram 동시 출현"
+    ]
+   },
+   "match": [],
+   "domain": [
+    "data",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/keyword-network",
+   "type": "Method",
+   "label": {
+    "ko": "키워드 연결망 분석",
+    "en": "keyword network analysis"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "단어 짝의 세기로 연결망을 그려 관계를 분석하는 방법."
+   },
+   "family": "graph",
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:metric/volatility-index",
+   "type": "Metric",
+   "label": {
+    "ko": "변동성 설명 지표",
+    "en": "volatility explanatory index"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "뉴스·반응 분석으로 만든, 가격 흔들림을 설명하는 지표."
+   },
+   "family": "sequence",
+   "match": [],
+   "domain": [
+    "fin",
+    "data"
+   ]
+  },
+  {
+   "id": "lab:concept/conditional-probability",
+   "type": "Concept",
+   "label": {
+    "ko": "조건부 확률",
+    "en": "conditional probability"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "A가 나온 경우들 가운데 B도 나온 비율 P(B|A)."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "stats",
+    "math"
+   ]
+  },
+  {
+   "id": "lab:method/pattern-logging",
+   "type": "Method",
+   "label": {
+    "ko": "시간별 패턴 기록",
+    "en": "time-series pattern logging"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "노드별 생성량·생성 소요시간·사용량을 시간 흐름에 따라 기록하는 방법."
+   },
+   "family": "sequence",
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:method/threshold-detection",
+   "type": "Method",
+   "label": {
+    "ko": "임계값 초과 탐지",
+    "en": "threshold-based anomaly detection"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "특이점에서 임계값을 넘으면 이상 징후로 판단하는 방법."
+   },
+   "family": "unsupervised",
+   "match": [],
+   "domain": [
+    "ai",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/risk-broadcast",
+   "type": "Method",
+   "label": {
+    "ko": "보안 위험 메시지 전파",
+    "en": "security risk broadcast"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "이상 노드 정보를 담은 보안 위험 메시지를 모든 노드로 보내는 방법."
+   },
+   "family": "responsible",
+   "match": [],
+   "domain": [
+    "crime"
+   ]
+  },
+  {
+   "id": "lab:concept/standard-deviation",
+   "type": "Concept",
+   "label": {
+    "ko": "표준편차",
+    "en": "standard deviation"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "값들이 평균에서 얼마나 흩어져 있는지 나타내는 수."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:limit/false-alarm",
+   "type": "Limitation",
+   "label": {
+    "ko": "오경보와 놓침의 맞바꿈",
+    "en": "false alarm vs miss trade-off"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "임계값을 낮추면 오경보가, 높이면 놓침이 늘어나는 맞바꿈."
+   },
+   "family": "evaluation",
+   "match": [],
+   "domain": [
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:metric/heatwave-intensity",
+   "type": "Metric",
+   "label": {
+    "ko": "폭염 강도정보(태양광 기반)",
+    "en": "solar-based heatwave intensity"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "태양광 발전량으로 계산한 폭염 강도."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:method/heat-damage-model",
+   "type": "Method",
+   "label": {
+    "ko": "폭염피해 예측 모델 Y = f(X₁, X₂, X₃)",
+    "en": "heat damage prediction model"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "폭염 강도·지역 특징·기상 정보를 합쳐 피해를 예측하는 모델."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ai",
+    "stats"
+   ]
+  },
+  {
+   "id": "lab:method/color-risk-map",
+   "type": "Method",
+   "label": {
+    "ko": "색상 구분 위험 지도",
+    "en": "color-coded risk map"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "피해 예측값을 색깔 지도로 보여 주는 방법."
+   },
+   "match": [],
+   "domain": [
+    "data"
+   ]
+  },
+  {
+   "id": "lab:method/button-chatbot",
+   "type": "Method",
+   "label": {
+    "ko": "버튼형 폭염 챗봇",
+    "en": "button-based chatbot"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "예측 결과를 버튼형 챗봇으로 알리는 방법."
+   },
+   "family": "systems",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/weighted-sum",
+   "type": "Concept",
+   "label": {
+    "ko": "가중 합(Σ)",
+    "en": "weighted sum"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "값마다 중요도(가중치)를 곱해 모두 더한 것."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "lab:concept/polarity-word",
+   "type": "Concept",
+   "label": {
+    "ko": "긍정·부정 방향성 단어",
+    "en": "polarity words"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "글이 좋은 소식인지 나쁜 소식인지 나타내는 단어."
+   },
+   "family": "language",
+   "match": [],
+   "domain": [
+    "ai",
+    "llm"
+   ]
+  },
+  {
+   "id": "lab:method/candidate-matching",
+   "type": "Method",
+   "label": {
+    "ko": "추천 후보 결정",
+    "en": "candidate matching"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "키워드와 방향성 단어를 담은 정보 행렬로 이미지 후보를 고르는 방법."
+   },
+   "family": "representation",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:method/harmful-filter",
+   "type": "Method",
+   "label": {
+    "ko": "유해 이미지 필터",
+    "en": "harmful image filter"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "유해 이미지를 걸러 내는 방법."
+   },
+   "family": "ml-basics",
+   "match": [],
+   "domain": [
+    "ml"
+   ]
+  },
+  {
+   "id": "lab:method/feedback-weight",
+   "type": "Method",
+   "label": {
+    "ko": "선택 가중치 업데이트",
+    "en": "feedback weighting"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "사용자 선택으로 고른 이미지의 가중치를 높이는 방법."
+   },
+   "family": "rl",
+   "match": [],
+   "domain": [
+    "ai"
+   ]
+  },
+  {
+   "id": "lab:concept/set-intersection",
+   "type": "Concept",
+   "label": {
+    "ko": "교집합",
+    "en": "set intersection"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "두 집합에 함께 들어 있는 원소."
+   },
+   "family": "math",
+   "match": [],
+   "domain": [
+    "math"
+   ]
+  },
+  {
+   "id": "lab:product/robo-newsroom",
+   "type": "Concept",
+   "label": {
+    "ko": "로보 뉴스룸(가상 제품)",
+    "en": "Robo Newsroom (fictional product)"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "definition": {
+    "ko": "특허 다섯 건을 모듈로 묶은 가상 데이터 뉴스 서비스로, 실제 출시 제품이 아니다."
+   },
+   "family": "systems",
+   "match": [],
+   "domain": [
+    "ai",
+    "biz"
+   ]
+  },
+  {
+   "id": "lab:concept/patent-component-map",
+   "type": "Concept",
+   "label": {
+    "ko": "특허 요소 → 제품 부품 대응표",
+    "en": "patent-to-component mapping"
+   },
+   "page": "index",
+   "anchor": "#prog",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "definition": {
+    "ko": "특허 요소를 제품 부품에 대응시키고 원문 근거와 제품 설계 선택을 나눠 표시한 표."
+   },
+   "match": [],
+   "domain": [
+    "biz"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/registered-patent",
+   "p": "lab:partOf",
+   "o": "lab:concept/patent",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/published-patent-application",
+   "p": "lab:partOf",
+   "o": "lab:concept/patent",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/registered-patent",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/published-patent-application",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/patent-claim-map",
+   "p": "lab:partOf",
+   "o": "lab:concept/patent",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/value-index",
+   "p": "lab:broader",
+   "o": "lab:topic/feature-engineering",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/threshold-filtering",
+   "p": "lab:broader",
+   "o": "lab:topic/rule-vs-learning",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rank-score",
+   "p": "lab:broader",
+   "o": "lab:topic/feature-engineering",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/rank-score",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/value-index",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:metric/value-index",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/threshold-filtering",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/threshold-filtering",
+   "p": "lab:partOf",
+   "o": "lab:method/robot-journalism",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/ngram-cooccurrence",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/keyword-network",
+   "p": "lab:broader",
+   "o": "lab:topic/knowledge-graph",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/volatility-index",
+   "p": "lab:broader",
+   "o": "lab:topic/time-series",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/conditional-probability",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/conditional-probability",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/ngram-cooccurrence",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/ngram-cooccurrence",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/keyword-network",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/keyword-network",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:metric/volatility-index",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/volatility-index",
+   "p": "lab:partOf",
+   "o": "lab:method/robot-journalism",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/pattern-logging",
+   "p": "lab:broader",
+   "o": "lab:topic/time-series",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/pattern-logging",
+   "p": "lab:broader",
+   "o": "lab:topic/monitoring",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/threshold-detection",
+   "p": "lab:broader",
+   "o": "lab:topic/anomaly-detection",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/risk-broadcast",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standard-deviation",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limit/false-alarm",
+   "p": "lab:broader",
+   "o": "lab:topic/precision-recall",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/pattern-logging",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/threshold-detection",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/threshold-detection",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/risk-broadcast",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/standard-deviation",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/threshold-detection",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/threshold-detection",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/false-alarm",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/heatwave-intensity",
+   "p": "lab:broader",
+   "o": "lab:topic/feature-engineering",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/heat-damage-model",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/button-chatbot",
+   "p": "lab:broader",
+   "o": "lab:topic/deployment",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/weighted-sum",
+   "p": "lab:broader",
+   "o": "lab:topic/linear-algebra",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:metric/heatwave-intensity",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/heat-damage-model",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/weighted-sum",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/heat-damage-model",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/heat-damage-model",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/color-risk-map",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/heat-damage-model",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/button-chatbot",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/polarity-word",
+   "p": "lab:broader",
+   "o": "lab:topic/tokenization",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/candidate-matching",
+   "p": "lab:broader",
+   "o": "lab:topic/embedding-space",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/harmful-filter",
+   "p": "lab:broader",
+   "o": "lab:topic/supervised-learning",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/harmful-filter",
+   "p": "lab:broader",
+   "o": "lab:topic/ai-safety",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/feedback-weight",
+   "p": "lab:broader",
+   "o": "lab:topic/reward",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/set-intersection",
+   "p": "lab:broader",
+   "o": "lab:topic/probability-statistics",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/polarity-word",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/candidate-matching",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/set-intersection",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/candidate-matching",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/candidate-matching",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/harmful-filter",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/harmful-filter",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/feedback-weight",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:product/robo-newsroom",
+   "p": "lab:broader",
+   "o": "lab:topic/deployment",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/robot-journalism",
+   "p": "lab:partOf",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/threshold-detection",
+   "p": "lab:partOf",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/heat-damage-model",
+   "p": "lab:partOf",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/candidate-matching",
+   "p": "lab:partOf",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/patent-component-map",
+   "p": "lab:partOf",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/patent-claim-map",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/patent-component-map",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/patent",
+   "p": "lab:relatedTo",
+   "o": "lab:product/robo-newsroom",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/robot-journalism",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/registered-patent",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/ngram-cooccurrence",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/published-patent-application",
+   "anchor": "#prog",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/threshold-detection",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/registered-patent",
+   "anchor": "#prog",
+   "confidence": "medium"
+  }
+ ]
+}
