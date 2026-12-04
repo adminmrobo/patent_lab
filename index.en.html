@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "patent_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher --><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patent Lab — AbaBot and the Fruit Fly's patent comedy show</title><meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta name="description" content="Five patents that Dr. Ahn Sangsun developed alone or as the lead of the M-Robo research team, explained simply through banter between AbaBot and the Fruit Fly Researcher and moving dashboards.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--panel:#f6f8fa;--panel2:#eef2f6;--rule:#d5dbe2;--text:#16212b;--muted:#5b6874;
+--stain:#9b3fb5;--gfp:#13733a;--eye:#c9302c;--amber:#a35c00;--info:#1e55c8;
+--stain-soft:#f6ecfa;--gfp-soft:#e7f5ec;--eye-soft:#fcebea;--amber-soft:#fdf3e1;--info-soft:#e6eefb;
+--c-doc:#7a3fd6;--c-asst:#c42a6e;--c-fly:#c93030;--c-robo:#0b7a86;--c-sia:#5a5a6e;--c-moa:#93651a;--c-x:#3d3550;
+--accent:#13733a;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-x:hidden}
+h1,h2,h3,h4,p,li,td,th{word-break:keep-all}
+a{color:var(--info)}
+nav.top{position:fixed;top:0;left:0;right:0;height:54px;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px;padding:0 14px;overflow-x:auto;white-space:nowrap}
+nav.top b{margin-right:8px;font-size:15px}nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 8px;border-radius:6px}nav.top a:hover{background:var(--panel2);color:var(--text)}
+#prog{position:fixed;top:54px;left:0;height:3px;background:var(--accent);width:0;z-index:51}
+main{max-width:1080px;margin:0 auto;padding:0 20px}
+header.hero{padding:86px 0 24px;position:relative}
+header.hero::before{content:"";position:absolute;right:0;top:40px;width:min(420px,70%);height:320px;background:radial-gradient(circle at 70% 30%,rgba(19,115,58,.10),transparent 65%);pointer-events:none}
+.kicker{font-size:14px;color:var(--muted);font-weight:500}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.25;margin:6px 0 10px}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:0}
+h3{font-size:19px;margin:28px 0 8px}h4{margin:0 0 8px;font-size:16px}
+.sub{font-size:18px;color:var(--muted);margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font-size:13px;border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:3px 10px}
+.chip.g{background:var(--gfp-soft);border-color:#b8dcc4;color:var(--gfp)}.chip.a{background:var(--amber-soft);border-color:#ecd3a5;color:var(--amber)}
+.chip.i{background:var(--info-soft);border-color:#bccdf0;color:var(--info)}
+section.level{padding:44px 0 44px;border-top:1px solid var(--rule);margin-top:44px}
+.lvhead{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.hex{flex:0 0 auto;width:46px;height:52px;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.ltag{display:inline-block;margin-top:4px;font-size:13px;color:var(--muted);background:var(--panel2);border-radius:6px;padding:1px 8px}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;margin:18px 0;box-shadow:0 1px 2px rgba(22,33,43,.06)}
+.ptitle{color:var(--info);font-weight:700;margin-bottom:8px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0}
+.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.glabel{font-size:14px;color:var(--muted)}
+.val{font-variant-numeric:tabular-nums;font-size:14px;min-width:42px;font-weight:600}
+.bt{font:inherit;font-size:14px;border:1px solid var(--rule);background:#fff;color:var(--text);border-radius:8px;padding:5px 12px;cursor:pointer}
+.bt:hover{background:var(--panel2)}.bt.primary,.bt[aria-pressed="true"].tog{background:var(--gfp);border-color:var(--gfp);color:#fff}
+input[type=range]{accent-color:var(--gfp);width:150px}
+:focus-visible{outline:3px solid #e8b100;outline-offset:2px}
+.cwrap{overflow-x:auto;margin:8px 0}canvas.wide{display:block;width:100%;min-width:680px;background:#fff;border:1px solid var(--rule);border-radius:10px;touch-action:pan-y}
+.stage canvas.wide{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted)}
+.kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
+.insight{background:#fff;border-left:4px solid var(--info);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:15px;min-height:1.8em}
+.say{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.say img.who{width:64px;height:64px;flex:0 0 64px;border-radius:12px;border:2px solid var(--rule);background:#fff;object-fit:contain}
+.say .name{font-size:14px}.say p{margin:2px 0 0;background:#fff;border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.say[data-who=doc] img{border-color:var(--c-doc)}.say[data-who=doc] .name{color:var(--c-doc)}
+.say[data-who=asst] img{border-color:var(--c-asst)}.say[data-who=asst] .name{color:var(--c-asst)}
+.say[data-who=fly] img{border-color:var(--c-fly)}.say[data-who=fly] .name{color:var(--c-fly)}
+.say[data-who=robo] img{border-color:var(--c-robo)}.say[data-who=robo] .name{color:var(--c-robo)}
+.say[data-who=sia] img{border-color:var(--c-sia)}.say[data-who=sia] .name{color:var(--c-sia)}
+.say[data-who=moa] img{border-color:var(--c-moa)}.say[data-who=moa] .name{color:var(--c-moa)}
+.say[data-who^=x] img{border-color:var(--c-x)}.say[data-who^=x] .name{color:var(--c-x)}
+.talk{background:var(--panel);border:1px dashed var(--rule);border-radius:12px;padding:8px 14px;margin:16px 0}
+.talk::before{content:"On-stage banter";display:block;font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.05em}
+.wm{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.why,.mbox{border:1px solid var(--rule);border-radius:12px;padding:18px 20px;background:#fff}
+.why{border-top:4px solid var(--gfp)}.why h4{color:var(--gfp)}.mbox{border-top:4px solid var(--c-asst)}.mbox h4{color:var(--c-asst)}
+.why p,.mbox p{margin:6px 0}
+.easy{background:var(--gfp-soft);border-radius:8px;padding:6px 10px;font-size:15px}
+.eq{font-variant-numeric:tabular-nums;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:8px 12px;margin:8px 0;font-weight:600;overflow-x:auto}
+.eq b{color:var(--gfp)}.eq em{color:var(--stain);font-style:normal}.eq i{color:var(--amber);font-style:normal}
+table.tb{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}table.tb th,table.tb td{border:1px solid var(--rule);padding:5px 8px;text-align:left;vertical-align:top}table.tb th{background:var(--panel2)}
+.tw{overflow-x:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.pc{border:1px solid var(--rule);border-radius:12px;padding:12px 16px;background:#fff}.pc p{margin:6px 0 0}
+.tag{font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px}.tag.fly{background:var(--eye-soft);color:var(--eye)}.tag.nn{background:var(--stain-soft);color:var(--stain)}
+.explain{background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:8px;padding:12px 16px;margin:14px 0}.explain h4{color:var(--amber)}
+.explain p{margin:10px 0}
+.lim{background:var(--eye-soft);border-left:4px solid var(--eye);border-radius:8px;padding:10px 16px;margin:14px 0}.lim h4{color:var(--eye)}.lim p{margin:4px 0}
+.aicheck{background:var(--info-soft);border:1px solid #bccdf0;border-radius:10px;padding:12px 16px;margin:14px 0}.aicheck h4{color:var(--info)}
+.three{background:var(--gfp-soft);border:1px solid #b8dcc4;border-radius:14px;padding:16px 20px;margin:20px 0}
+.three h3{margin:0 0 6px;color:var(--gfp)}.three ol{margin:6px 0 6px 0;padding-left:22px}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.ccard{display:flex;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px;background:#fff}
+.ccard img{width:56px;height:56px;object-fit:contain}.ccard b{display:block}.ccard span{font-size:13px;color:var(--muted);line-height:1.5}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}.flow span.s{border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font-size:14px;background:#fff;cursor:pointer}
+.flow span.s.on{background:var(--gfp);color:#fff;border-color:var(--gfp)}.flow span.s.done{background:var(--gfp-soft);border-color:#b8dcc4}
+.flow i{color:var(--muted);font-style:normal}
+.claimmap{display:grid;grid-template-columns:1fr;gap:8px}
+.cl{border:1px solid var(--rule);border-radius:10px;padding:8px 12px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.cl b{flex:0 0 auto;color:var(--info)}.cl a{font-size:13px;margin-left:auto;flex:0 0 auto}
+.duel{border:2px solid var(--rule);border-radius:14px;padding:16px;background:#fff}
+.duelhead{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center}
+.duelhead img{width:96px;height:96px;object-fit:contain}.duelhead .vs{font-weight:700;font-size:28px;color:var(--eye)}
+
+.verdict{margin-top:12px;border-radius:10px;padding:10px 14px;background:var(--panel2);font-weight:600;min-height:2em}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.score div{border:1px solid var(--rule);border-radius:10px;padding:8px;text-align:center}.score b{font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.quiz{background:var(--info-soft);border:1px solid #bccdf0;border-radius:12px;padding:12px 16px;margin:16px 0}
+.quiz .q{font-weight:600;color:var(--info)}.quiz .opts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.quiz .opts button{text-align:left}.quiz .opts button.ok{background:var(--gfp-soft);border-color:var(--gfp)}.quiz .opts button.no{background:var(--eye-soft);border-color:var(--eye)}
+.quiz .why{display:none;border:0;padding:4px 0;background:none}.quiz.done .why{display:block}
+.codefold{border:1px solid var(--rule);border-radius:10px;padding:8px 14px;margin:12px 0;background:#fff}.codefold summary{cursor:pointer;color:var(--muted);font-size:14px}
+.codefold ul{list-style:none;padding:0;margin:8px 0}.codefold li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0;border-bottom:1px dashed var(--rule)}.codefold code{font-size:13px;background:var(--panel2);padding:1px 6px;border-radius:4px}.codefold li span{font-size:14px;color:var(--muted)}
+.jt{border-bottom:2px dotted var(--amber);cursor:help}
+#tip{position:absolute;z-index:60;max-width:300px;background:#fff;border:1px solid var(--amber);border-radius:10px;padding:8px 12px;font-size:14px;box-shadow:0 2px 8px rgba(22,33,43,.12);display:none;line-height:1.6}
+.stage{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px 12px;margin:16px 0}
+.stline{min-height:76px;margin:6px 0}
+.stline .say{margin:4px 0}
+.note{font-size:13px;color:var(--muted)}
+figure.cover,figure.scene{margin:0 0 16px}figure.cover img,figure.scene img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--rule)}figure.scene{max-width:720px;margin:0 auto 16px}
+.stamp{display:inline-block;font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 6px;margin-left:6px}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.art{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px 16px;min-height:120px;font-size:15px}
+.art h5{margin:0 0 6px;font-size:17px}
+.mono{font-variant-numeric:tabular-nums}
+footer{border-top:1px solid var(--rule);margin-top:60px;padding:24px 0 60px;color:var(--muted);font-size:14px}
+.spacer{height:10px}
+@media(max-width:860px){.wm,.pair,.twocol{grid-template-columns:1fr}.cast{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.cast{grid-template-columns:1fr}main{padding:0 14px}section.level{padding:32px 0;margin-top:32px}.say img.who{width:52px;height:52px;flex-basis:52px}.duelhead img{width:64px;height:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.pcard{display:flex;gap:16px;border:1px solid var(--rule);border-radius:14px;padding:16px 18px;margin:14px 0;text-decoration:none;color:var(--text);background:#fff}
+.pcard:hover{border-color:var(--gfp);box-shadow:0 1px 6px rgba(22,33,43,.08)}.pcard h3{margin:8px 0 2px;font-size:21px}.pcard img.th{flex:0 0 220px;width:220px;height:124px;object-fit:cover;border-radius:10px;border:1px solid var(--rule)}@media(max-width:640px){.pcard{flex-direction:column}.pcard img.th{width:100%;height:auto;flex-basis:auto}}.pcard .t{margin:0;color:var(--muted);font-size:14px}.pcard p{margin:6px 0}
+.hexn{flex:0 0 auto;width:52px;height:58px;display:grid;place-items:center;background:var(--gfp);color:#fff;font-weight:700;font-size:18px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+</style><!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Patent Lab — AbaBot and the Fruit Fly's patent comedy show">
+<meta name="dc.title" content="Patent Lab — AbaBot and the Fruit Fly's patent comedy show">
+<meta name="dc.date" content="2026-12-05">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="ahnboat Lab · Patent Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style>table.tb{display:block;max-width:100%;overflow-x:auto}table.tb td,table.tb th{overflow-wrap:anywhere}main a,section a{overflow-wrap:anywhere}.cl{flex-wrap:wrap}.cl>*{min-width:0}</style></head><body><div id="prog"></div><main>
+<header class="hero"><div class="kicker">ahnboat Lab · Patent Lab</div><h1>AbaBot and the Fruit Fly's patent banter</h1>
+<p class="sub">We unpack five patents the Doctor developed alone or as the lead of the M-Robo research team. AbaBot talks big, the Fruit Fly Researcher points things out, Haru, Sia and Moa ask questions, and the Doctor hosts. X1–X3 join in from the audience too.</p>
+<div class="chips"><span class="chip g">2 granted</span><span class="chip i">3 published</span><span class="chip a">25+ moving dashboards</span><span class="chip">No code or math needed</span></div></header>
+<div class="three"><h3>New here?</h3><ol><li>Each stage goes <b>banter → why it was needed → the big picture (moving block diagram) → step-by-step experiments → claim map → Showdown</b>.</li>
+<li>Haru asks about the formulas for you, and we work through them once with small numbers.</li><li>A published application is one whose contents have been made public; it does not grant any rights. Check its current status on KIPRIS.</li></ol></div>
+<a class="pcard" href="01_stock_article_robot/index.html"><img class="th" src="01_stock_article_robot/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip g">Granted patent 10-2135712</span> <span class="chip">Filed 2017-12-29 · Granted 2020-07-14</span><h3>Disclosures that become news, disclosures that get tossed</h3><p class="t">Apparatus and method for generating stock articles</p><p>Robot journalism that builds an evaluation index from fame, event, market impact and theme indices, and writes articles only about important disclosures.</p><p class="note">Math you'll learn: evaluation index · rank scores · rate of change · threshold · Patent holder M-Robo Inc. · Inventor Ahn Sangsun (sole)</p></div></a><a class="pcard" href="02_crypto_robot_journalism/index.html"><img class="th" src="02_crypto_robot_journalism/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip i">Published application 10-2019-0134874</span> <span class="chip">Filed 2018-04-30 · Published 2019-12-05</span><h3>Reading coin volatility from news reactions</h3><p class="t">System and method for a cryptocurrency analysis news content service using robot journalism</p><p>Bots gather news, comments and exchange prices, build a volatility-explaining indicator via simple frequency → N-gram co-occurrence → keyword networks, and write articles automatically.</p><p class="note">Math you'll learn: relative frequency · conditional probability · networks · correlation coefficient · Applicant Ahn Sangsun · Inventors Ahn Sangsun and 5 others</p></div></a><a class="pcard" href="03_blockchain_anomaly/index.html"><img class="th" src="03_blockchain_anomaly/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip g">Granted patent 10-2555652</span> <span class="chip">Filed 2018-11-29 · Granted 2023-07-11</span><h3>The night watchman of Blockchain Village</h3><p class="t">System and method for detecting anomalies by monitoring blockchain data</p><p>Logs each node's generation volume, generation time and usage patterns; when a singular point exceeds a threshold, it flags an anomaly and sends a security-risk message to every node.</p><p class="note">Math you'll learn: mean · standard deviation · threshold · false alarms and misses · Patent holder and inventor Ahn Sangsun (sole)</p></div></a><a class="pcard" href="04_solar_heatwave/index.html"><img class="th" src="04_solar_heatwave/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip i">Published application 10-2020-0064428</span> <span class="chip">Filed 2018-11-29 · Published 2020-06-08</span><h3>Heat waves, as told by solar power plants</h3><p class="t">System and method for predicting heat wave damage using solar data</p><p>Computes heat-wave intensity from solar power output, combines it with regional features and weather to predict damage via Y = f(X1, X2, X3), and alerts people through a color-coded map and a button-based chatbot.</p><p class="note">Math you'll learn: scaling to 0–100 · weighted sum · linear expressions · conditionals · Applicant M-Robo Inc. · Inventors Ahn Sangsun and 5 others</p></div></a><a class="pcard" href="05_image_recommend/index.html"><img class="th" src="05_image_recommend/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip i">Published application 10-2022-0070170</span> <span class="chip">Filed 2021-05-10 · Published 2022-05-30</span><h3>No rising chart for "exports plunge"</h3><p class="t">Image recommendation method, apparatus, computer-readable recording medium and computer program</p><p>Extracts keywords together with positive/negative direction words, picks image candidates from an information matrix, filters out harmful images, fits sizes, and raises weights based on user choices.</p><p class="note">Math you'll learn: signed addition · intersection · ratios · powers · Applicant M-Robo Inc. · 6 inventors (including Ahn Sangsun)</p></div></a>
+<h2 style="margin-top:40px">Special stage</h2><a class="pcard" href="06_virtual_product_robonewsroom/index.html" style="border:2px solid var(--amber)"><img class="th" src="06_virtual_product_robonewsroom/cover/thumb_640.webp" width="640" height="360" loading="lazy" alt=""><div><span class="chip a">Virtual product</span> <span class="chip">5 patents combined</span><h3>When five patents become one product — Robo Newsroom</h3><p class="t">Virtual service ops screen · system architecture · patent mapping table · ML/DL blueprints</p><p>Run a virtual data-news service built from the five patents as modules on moving dashboards, and follow each model slot to the drawings in <b>Deep Learning Blueprint Lab 01</b>.</p><p class="note">Source evidence and product design choices are marked separately · not a real released product</p></div></a>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Concepts, methods, biological counterparts, claims and open questions from this page, gathered in one place. Search, click an item to see its neighbors, and use "Go to explanation" to jump back to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with its sources as files. Use them in Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), or to merge multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:concept/patent", "type": "Concept", "label": {"ko": "특허", "en": "patent"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "박사가 단독으로, 또는 M-Robo 연구진의 대표로 함께 개발한 발명을 권리로 출원·등록한 것으로, 이 시리즈가 다섯 건을 쉽게 풀어 본다.", "en": "An invention the Doctor developed alone or as the lead of the M-Robo research team, filed and registered as a right; this series unpacks five of them."}, "match": [], "domain": ["biz"]}, {"id": "lab:concept/registered-patent", "type": "Concept", "label": {"ko": "등록특허", "en": "registered patent"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "심사를 거쳐 등록되어 권리가 생긴 특허로, 이 시리즈에는 2건(10-2135712, 10-2555652)이 있다.", "en": "A patent registered after examination, which confers rights; this series has 2 (10-2135712, 10-2555652)."}, "match": [], "domain": ["biz"]}, {"id": "lab:concept/published-patent-application", "type": "Concept", "label": {"ko": "공개특허", "en": "published patent application"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "출원 내용이 공개된 단계로, 권리가 생긴 것은 아니며 현재 상태는 KIPRIS에서 확인한다.", "en": "The stage where a filing's contents are made public; it confers no rights yet, and its current status is checked on KIPRIS."}, "match": [], "domain": ["biz"]}, {"id": "lab:concept/patent-claim-map", "type": "Concept", "label": {"ko": "청구항 지도", "en": "patent claim map"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "각 무대에서 특허 청구항의 요소를 정리해 보여 주는 단계.", "en": "The step in each stage that lays out the elements of the patent claims."}, "match": [], "domain": ["biz"]}, {"id": "lab:metric/value-index", "type": "Metric", "label": {"ko": "평가 지수", "en": "evaluation value"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "명성·이벤트·시장 파급력·테마 지수를 합쳐 데이터의 중요도를 나타낸 점수.", "en": "A score of data importance that combines the fame, event, market impact and theme indices."}, "family": "ml-basics", "match": [], "domain": ["fin", "stats"]}, {"id": "lab:method/threshold-filtering", "type": "Method", "label": {"ko": "기준선 필터링", "en": "threshold filtering"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "점수가 기준선을 넘은 항목만 남기는 거르기.", "en": "Filtering that keeps only items whose score exceeds the threshold."}, "family": "ml-basics", "match": [], "domain": ["ai"]}, {"id": "lab:method/robot-journalism", "type": "Method", "label": {"ko": "로봇 저널리즘", "en": "robot journalism"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "컴퓨터 소프트웨어로 기사를 자동으로 생성하는 기술.", "en": "Technology that automatically generates articles with computer software."}, "match": [], "domain": ["ai", "llm"]}, {"id": "lab:concept/rank-score", "type": "Concept", "label": {"ko": "순위 점수", "en": "rank-based score"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "단위가 다른 값을 순위로 바꾸어 같은 잣대로 만드는 방법.", "en": "A way to turn values in different units into ranks so they share one yardstick."}, "family": "ml-basics", "match": [], "domain": ["stats"]}, {"id": "lab:method/ngram-cooccurrence", "type": "Method", "label": {"ko": "확률 빈도(N-gram) 분석", "en": "n-gram co-occurrence"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "단어가 함께 나오거나 붙어 나오는 비율로 짝을 찾는 분석.", "en": "Analysis that finds pairs by how often words appear together or side by side."}, "family": "math", "altLabel": {"ko": ["N-gram 동시 출현"]}, "match": [], "domain": ["data", "stats"]}, {"id": "lab:method/keyword-network", "type": "Method", "label": {"ko": "키워드 연결망 분석", "en": "keyword network analysis"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "단어 짝의 세기로 연결망을 그려 관계를 분석하는 방법.", "en": "A method that draws a network from the strength of word pairs to analyze relationships."}, "family": "graph", "match": [], "domain": ["data"]}, {"id": "lab:metric/volatility-index", "type": "Metric", "label": {"ko": "변동성 설명 지표", "en": "volatility explanatory index"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "뉴스·반응 분석으로 만든, 가격 흔들림을 설명하는 지표.", "en": "An indicator built from news and reaction analysis that explains price swings."}, "family": "sequence", "match": [], "domain": ["fin", "data"]}, {"id": "lab:concept/conditional-probability", "type": "Concept", "label": {"ko": "조건부 확률", "en": "conditional probability"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "A가 나온 경우들 가운데 B도 나온 비율 P(B|A).", "en": "Among cases where A appears, the share where B also appears: P(B|A)."}, "family": "math", "match": [], "domain": ["stats", "math"]}, {"id": "lab:method/pattern-logging", "type": "Method", "label": {"ko": "시간별 패턴 기록", "en": "time-series pattern logging"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "노드별 생성량·생성 소요시간·사용량을 시간 흐름에 따라 기록하는 방법.", "en": "A method that logs each node's generation volume, generation time and usage over time."}, "family": "sequence", "match": [], "domain": ["data"]}, {"id": "lab:method/threshold-detection", "type": "Method", "label": {"ko": "임계값 초과 탐지", "en": "threshold-based anomaly detection"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "특이점에서 임계값을 넘으면 이상 징후로 판단하는 방법.", "en": "A method that judges an anomaly when a singular point exceeds the threshold."}, "family": "unsupervised", "match": [], "domain": ["ai", "stats"]}, {"id": "lab:method/risk-broadcast", "type": "Method", "label": {"ko": "보안 위험 메시지 전파", "en": "security risk broadcast"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "이상 노드 정보를 담은 보안 위험 메시지를 모든 노드로 보내는 방법.", "en": "A method that sends a security-risk message containing anomalous-node information to all nodes."}, "family": "responsible", "match": [], "domain": ["crime"]}, {"id": "lab:concept/standard-deviation", "type": "Concept", "label": {"ko": "표준편차", "en": "standard deviation"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "값들이 평균에서 얼마나 흩어져 있는지 나타내는 수.", "en": "A number showing how spread out values are from the mean."}, "family": "math", "match": [], "domain": ["stats"]}, {"id": "lab:limit/false-alarm", "type": "Limitation", "label": {"ko": "오경보와 놓침의 맞바꿈", "en": "false alarm vs miss trade-off"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "임계값을 낮추면 오경보가, 높이면 놓침이 늘어나는 맞바꿈.", "en": "The trade-off where lowering the threshold increases false alarms and raising it increases misses."}, "family": "evaluation", "match": [], "domain": ["stats"]}, {"id": "lab:metric/heatwave-intensity", "type": "Metric", "label": {"ko": "폭염 강도정보(태양광 기반)", "en": "solar-based heatwave intensity"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "태양광 발전량으로 계산한 폭염 강도.", "en": "Heat-wave intensity computed from solar power output."}, "family": "ml-basics", "match": [], "domain": ["data"]}, {"id": "lab:method/heat-damage-model", "type": "Method", "label": {"ko": "폭염피해 예측 모델 Y = f(X₁, X₂, X₃)", "en": "heat damage prediction model"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "폭염 강도·지역 특징·기상 정보를 합쳐 피해를 예측하는 모델.", "en": "A model that predicts damage by combining heat-wave intensity, regional features and weather information."}, "family": "ml-basics", "match": [], "domain": ["ai", "stats"]}, {"id": "lab:method/color-risk-map", "type": "Method", "label": {"ko": "색상 구분 위험 지도", "en": "color-coded risk map"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "피해 예측값을 색깔 지도로 보여 주는 방법.", "en": "A method that shows predicted damage on a color map."}, "match": [], "domain": ["data"]}, {"id": "lab:method/button-chatbot", "type": "Method", "label": {"ko": "버튼형 폭염 챗봇", "en": "button-based chatbot"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "예측 결과를 버튼형 챗봇으로 알리는 방법.", "en": "A method that delivers predictions through a button-based chatbot."}, "family": "systems", "match": [], "domain": ["ai"]}, {"id": "lab:concept/weighted-sum", "type": "Concept", "label": {"ko": "가중 합(Σ)", "en": "weighted sum"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "값마다 중요도(가중치)를 곱해 모두 더한 것.", "en": "Multiplying each value by its importance (weight) and adding them all up."}, "family": "math", "match": [], "domain": ["math"]}, {"id": "lab:concept/polarity-word", "type": "Concept", "label": {"ko": "긍정·부정 방향성 단어", "en": "polarity words"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "글이 좋은 소식인지 나쁜 소식인지 나타내는 단어.", "en": "Words that show whether a text is good news or bad news."}, "family": "language", "match": [], "domain": ["ai", "llm"]}, {"id": "lab:method/candidate-matching", "type": "Method", "label": {"ko": "추천 후보 결정", "en": "candidate matching"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "키워드와 방향성 단어를 담은 정보 행렬로 이미지 후보를 고르는 방법.", "en": "A method that picks image candidates using an information matrix of keywords and direction words."}, "family": "representation", "match": [], "domain": ["ai"]}, {"id": "lab:method/harmful-filter", "type": "Method", "label": {"ko": "유해 이미지 필터", "en": "harmful image filter"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "유해 이미지를 걸러 내는 방법.", "en": "A method that filters out harmful images."}, "family": "ml-basics", "match": [], "domain": ["ml"]}, {"id": "lab:method/feedback-weight", "type": "Method", "label": {"ko": "선택 가중치 업데이트", "en": "feedback weighting"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "사용자 선택으로 고른 이미지의 가중치를 높이는 방법.", "en": "A method that raises the weight of images users choose."}, "family": "rl", "match": [], "domain": ["ai"]}, {"id": "lab:concept/set-intersection", "type": "Concept", "label": {"ko": "교집합", "en": "set intersection"}, "page": "index", "anchor": "#prog", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "두 집합에 함께 들어 있는 원소.", "en": "Elements contained in both sets."}, "family": "math", "match": [], "domain": ["math"]}, {"id": "lab:product/robo-newsroom", "type": "Concept", "label": {"ko": "로보 뉴스룸(가상 제품)", "en": "Robo Newsroom (fictional product)"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "definition": {"ko": "특허 다섯 건을 모듈로 묶은 가상 데이터 뉴스 서비스로, 실제 출시 제품이 아니다.", "en": "A virtual data-news service built from the five patents as modules; not a real released product."}, "family": "systems", "match": [], "domain": ["ai", "biz"]}, {"id": "lab:concept/patent-component-map", "type": "Concept", "label": {"ko": "특허 요소 → 제품 부품 대응표", "en": "patent-to-component mapping"}, "page": "index", "anchor": "#prog", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "definition": {"ko": "특허 요소를 제품 부품에 대응시키고 원문 근거와 제품 설계 선택을 나눠 표시한 표.", "en": "A table that maps patent elements to product components, marking source evidence and product design choices separately."}, "match": [], "domain": ["biz"]}], "edges": [{"s": "lab:concept/registered-patent", "p": "lab:partOf", "o": "lab:concept/patent", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/published-patent-application", "p": "lab:partOf", "o": "lab:concept/patent", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/registered-patent", "p": "lab:contrastsWith", "o": "lab:concept/published-patent-application", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/patent-claim-map", "p": "lab:partOf", "o": "lab:concept/patent", "anchor": "#prog", "confidence": "high"}, {"s": "lab:metric/value-index", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/threshold-filtering", "p": "lab:broader", "o": "lab:topic/rule-vs-learning", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/rank-score", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/rank-score", "p": "lab:prerequisiteOf", "o": "lab:metric/value-index", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:metric/value-index", "p": "lab:prerequisiteOf", "o": "lab:method/threshold-filtering", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/threshold-filtering", "p": "lab:partOf", "o": "lab:method/robot-journalism", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/ngram-cooccurrence", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/keyword-network", "p": "lab:broader", "o": "lab:topic/knowledge-graph", "anchor": "#prog", "confidence": "high"}, {"s": "lab:metric/volatility-index", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/conditional-probability", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/conditional-probability", "p": "lab:prerequisiteOf", "o": "lab:method/ngram-cooccurrence", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/ngram-cooccurrence", "p": "lab:prerequisiteOf", "o": "lab:method/keyword-network", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/keyword-network", "p": "lab:prerequisiteOf", "o": "lab:metric/volatility-index", "anchor": "#prog", "confidence": "high"}, {"s": "lab:metric/volatility-index", "p": "lab:partOf", "o": "lab:method/robot-journalism", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/pattern-logging", "p": "lab:broader", "o": "lab:topic/time-series", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/pattern-logging", "p": "lab:broader", "o": "lab:topic/monitoring", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/threshold-detection", "p": "lab:broader", "o": "lab:topic/anomaly-detection", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/risk-broadcast", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/standard-deviation", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#prog", "confidence": "high"}, {"s": "lab:limit/false-alarm", "p": "lab:broader", "o": "lab:topic/precision-recall", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/pattern-logging", "p": "lab:prerequisiteOf", "o": "lab:method/threshold-detection", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/threshold-detection", "p": "lab:prerequisiteOf", "o": "lab:method/risk-broadcast", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/standard-deviation", "p": "lab:prerequisiteOf", "o": "lab:method/threshold-detection", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/threshold-detection", "p": "lab:hasLimitation", "o": "lab:limit/false-alarm", "anchor": "#prog", "confidence": "high"}, {"s": "lab:metric/heatwave-intensity", "p": "lab:broader", "o": "lab:topic/feature-engineering", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/heat-damage-model", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/button-chatbot", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/weighted-sum", "p": "lab:broader", "o": "lab:topic/linear-algebra", "anchor": "#prog", "confidence": "high"}, {"s": "lab:metric/heatwave-intensity", "p": "lab:prerequisiteOf", "o": "lab:method/heat-damage-model", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/weighted-sum", "p": "lab:prerequisiteOf", "o": "lab:method/heat-damage-model", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/heat-damage-model", "p": "lab:prerequisiteOf", "o": "lab:method/color-risk-map", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/heat-damage-model", "p": "lab:prerequisiteOf", "o": "lab:method/button-chatbot", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/polarity-word", "p": "lab:broader", "o": "lab:topic/tokenization", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/candidate-matching", "p": "lab:broader", "o": "lab:topic/embedding-space", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/harmful-filter", "p": "lab:broader", "o": "lab:topic/supervised-learning", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/harmful-filter", "p": "lab:broader", "o": "lab:topic/ai-safety", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/feedback-weight", "p": "lab:broader", "o": "lab:topic/reward", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/set-intersection", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/polarity-word", "p": "lab:prerequisiteOf", "o": "lab:method/candidate-matching", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/set-intersection", "p": "lab:prerequisiteOf", "o": "lab:method/candidate-matching", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/candidate-matching", "p": "lab:prerequisiteOf", "o": "lab:method/harmful-filter", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/harmful-filter", "p": "lab:prerequisiteOf", "o": "lab:method/feedback-weight", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:product/robo-newsroom", "p": "lab:broader", "o": "lab:topic/deployment", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/robot-journalism", "p": "lab:partOf", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/threshold-detection", "p": "lab:partOf", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/heat-damage-model", "p": "lab:partOf", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "high"}, {"s": "lab:method/candidate-matching", "p": "lab:partOf", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/patent-component-map", "p": "lab:partOf", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "high"}, {"s": "lab:concept/patent-claim-map", "p": "lab:prerequisiteOf", "o": "lab:concept/patent-component-map", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:concept/patent", "p": "lab:relatedTo", "o": "lab:product/robo-newsroom", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/robot-journalism", "p": "lab:relatedTo", "o": "lab:concept/registered-patent", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/ngram-cooccurrence", "p": "lab:relatedTo", "o": "lab:concept/published-patent-application", "anchor": "#prog", "confidence": "medium"}, {"s": "lab:method/threshold-detection", "p": "lab:relatedTo", "o": "lab:concept/registered-patent", "anchor": "#prog", "confidence": "medium"}], "topicLabels": {"lab:area/math": "수학 기초", "lab:topic/linear-algebra": "선형대수", "lab:topic/probability-statistics": "확률·통계", "lab:topic/calculus-optimization-math": "미적분과 최적화 수학", "lab:topic/information-theory": "정보 이론", "lab:area/ml-basics": "머신러닝 기초", "lab:topic/supervised-learning": "지도 학습", "lab:topic/unsupervised-learning": "비지도 학습 개념", "lab:topic/generalization": "일반화·과적합", "lab:topic/bias-variance": "편향-분산 균형", "lab:topic/data-splitting": "훈련·검증·시험 분리", "lab:topic/feature-engineering": "특징 공학", "lab:topic/rule-vs-learning": "규칙 기반 vs 학습 기반", "lab:area/classical": "고전 모델", "lab:topic/linear-regression": "선형 회귀", "lab:topic/logistic-regression": "로지스틱 회귀", "lab:topic/svm": "서포트 벡터 머신", "lab:topic/knn": "k-최근접 이웃", "lab:topic/decision-tree": "결정 트리", "lab:topic/naive-bayes": "나이브 베이즈", "lab:area/ensemble": "앙상블", "lab:topic/bagging": "배깅", "lab:topic/random-forest": "랜덤 포레스트", "lab:topic/boosting": "부스팅", "lab:topic/stacking": "스태킹", "lab:area/nn-basics": "신경망 기초", "lab:topic/weights-and-biases": "가중치와 편향", "lab:topic/perceptron": "퍼셉트론", "lab:topic/mlp": "다층 퍼셉트론", "lab:topic/activation-function": "활성화 함수", "lab:topic/loss-function": "손실 함수", "lab:topic/backpropagation": "역전파", "lab:topic/universal-approximation": "보편 근사 정리", "lab:area/optimization": "최적화", "lab:topic/gradient-descent": "경사하강법", "lab:topic/sgd-minibatch": "확률적 경사하강·미니배치", "lab:topic/momentum-adam": "모멘텀·Adam", "lab:topic/learning-rate-schedule": "학습률 조정", "lab:area/regularization": "정규화·일반화 기법", "lab:topic/weight-decay": "가중치 감쇠(L2)", "lab:topic/dropout": "드롭아웃", "lab:topic/early-stopping": "조기 종료", "lab:topic/normalization-layers": "정규화 층", "lab:topic/data-augmentation": "데이터 증강", "lab:area/vision": "합성곱·시각", "lab:topic/convolution": "합성곱·가중치 공유", "lab:topic/pooling": "풀링", "lab:topic/receptive-field": "수용 영역", "lab:topic/residual-connections": "잔차 연결", "lab:topic/object-detection": "객체 탐지", "lab:topic/segmentation": "분할", "lab:area/sequence": "시퀀스 모델", "lab:topic/rnn": "순환 신경망", "lab:topic/lstm-gru": "LSTM·GRU", "lab:topic/seq2seq": "시퀀스-투-시퀀스", "lab:topic/time-series": "시계열 예측", "lab:area/attention": "어텐션·트랜스포머", "lab:topic/attention-mechanism": "어텐션 메커니즘", "lab:topic/self-attention": "셀프 어텐션", "lab:topic/multi-head-attention": "멀티헤드 어텐션", "lab:topic/positional-encoding": "위치 인코딩", "lab:topic/transformer": "트랜스포머", "lab:area/language": "언어 모델·자연어 처리", "lab:topic/tokenization": "토큰화", "lab:topic/word-embedding": "단어 임베딩", "lab:topic/pretrained-lm": "사전학습 언어 모델", "lab:topic/transfer-learning": "전이 학습·파인튜닝", "lab:topic/lora": "LoRA·어댑터", "lab:topic/prompting": "프롬프팅", "lab:topic/rag": "검색 증강 생성", "lab:area/generative": "생성 모델", "lab:topic/autoencoder": "오토인코더", "lab:topic/vae": "변분 오토인코더", "lab:topic/gan": "적대적 생성 신경망", "lab:topic/diffusion": "확산 모델", "lab:topic/autoregressive-generation": "자기회귀 생성", "lab:area/representation": "표현 학습", "lab:topic/embedding-space": "임베딩 공간", "lab:topic/self-supervised": "자기지도 학습", "lab:topic/contrastive": "대조 학습", "lab:topic/sparse-representation": "희소 표현", "lab:topic/random-features": "무작위 특징", "lab:topic/multi-task-learning": "멀티태스크 학습", "lab:area/rl": "강화 학습", "lab:topic/mdp": "마르코프 결정 과정", "lab:topic/reward": "보상", "lab:topic/value-function": "가치 함수", "lab:topic/q-learning": "Q-러닝", "lab:topic/policy-gradient": "정책 경사", "lab:topic/exploration": "탐험과 활용", "lab:topic/reward-prediction-error": "보상 예측 오차", "lab:area/unsupervised": "비지도 기법", "lab:topic/clustering": "군집화", "lab:topic/pca": "주성분 분석", "lab:topic/tsne-umap": "t-SNE·UMAP", "lab:topic/density-estimation": "밀도 추정", "lab:topic/anomaly-detection": "이상 탐지", "lab:area/evaluation": "평가", "lab:topic/accuracy-metrics": "정확도·손실 지표", "lab:topic/precision-recall": "정밀도·재현율", "lab:topic/roc-auc": "ROC·AUC", "lab:topic/confusion-matrix": "혼동 행렬", "lab:topic/data-leakage": "데이터 누수", "lab:topic/ablation": "절제 실험", "lab:area/graph": "그래프 학습", "lab:topic/gnn": "그래프 신경망", "lab:topic/message-passing": "메시지 전달", "lab:topic/knowledge-graph": "지식 그래프", "lab:area/systems": "시스템·MLOps", "lab:topic/deployment": "배포", "lab:topic/distribution-shift": "분포 이동", "lab:topic/monitoring": "모니터링", "lab:topic/reproducibility": "재현성", "lab:area/responsible": "책임 있는 AI", "lab:topic/fairness": "공정성", "lab:topic/interpretability": "설명 가능성·해석", "lab:topic/ai-safety": "안전성", "lab:topic/privacy": "프라이버시", "lab:area/neuro": "신경과학과 AI", "lab:topic/biological-neuron": "생물 뉴런과 스파이크", "lab:topic/synaptic-plasticity": "시냅스 가소성", "lab:topic/connectome": "커넥톰", "lab:topic/sensory-processing": "감각 처리", "lab:topic/learning-memory-circuits": "학습·기억 회로", "lab:topic/circuit-methods": "신경 회로 실험 기법"}}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/00","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"특허 연구실 — 주판봇과 초파리의 특허 만담","schema:inLanguage":["ko"],"schema:dateCreated":"2026-12-05","schema:version":"1.1","dct:isPartOf":"ahnboat 연구실 · 특허 연구실","schema:about":[{"@id":"lab:concept/patent"},{"@id":"lab:method/robot-journalism"},{"@id":"lab:method/threshold-detection"},{"@id":"lab:method/heat-damage-model"},{"@id":"lab:method/candidate-matching"},{"@id":"lab:product/robo-newsroom"}],"schema:educationalLevel":"입문","schema:learningResourceType":"interactive explainer","dct:source":[]},{"@id":"lab:concept/patent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특허","@language":"ko"},{"@value":"patent","@language":"en"}],"skos:definition":[{"@value":"박사가 단독으로, 또는 M-Robo 연구진의 대표로 함께 개발한 발명을 권리로 출원·등록한 것으로, 이 시리즈가 다섯 건을 쉽게 풀어 본다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog","lab:relatedTo":[{"@id":"lab:product/robo-newsroom"}],"skos:related":[{"@id":"lab:product/robo-newsroom"}]},{"@id":"lab:concept/registered-patent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"등록특허","@language":"ko"},{"@value":"registered patent","@language":"en"}],"skos:definition":[{"@value":"심사를 거쳐 등록되어 권리가 생긴 특허로, 이 시리즈에는 2건(10-2135712, 10-2555652)이 있다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog","lab:partOf":[{"@id":"lab:concept/patent"}],"lab:contrastsWith":[{"@id":"lab:concept/published-patent-application"}]},{"@id":"lab:concept/published-patent-application","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"공개특허","@language":"ko"},{"@value":"published patent application","@language":"en"}],"skos:definition":[{"@value":"출원 내용이 공개된 단계로, 권리가 생긴 것은 아니며 현재 상태는 KIPRIS에서 확인한다.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"index","lab:anchor":"#prog","lab:partOf":[{"@id":"lab:concept/patent"}]},{"@id":"lab:concept/patent-claim-map","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"청구항 지도","@language":"ko"},{"@value":"patent claim map","@language":"en"}],"skos:definition":[{"@value":"각 무대에서 특허 청구항의 요소를 정리해 보여 주는 단계.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog","lab:partOf":[{"@id":"lab:concept/patent"}],"lab:prerequisiteOf":[{"@id":"lab:concept/patent-component-map"}]},{"@id":"lab:metric/value-index","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"평가 지수","@language":"ko"},{"@value":"evaluation value","@language":"en"}],"skos:definition":[{"@value":"명성·이벤트·시장 파급력·테마 지수를 합쳐 데이터의 중요도를 나타낸 점수.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}],"lab:prerequisiteOf":[{"@id":"lab:method/threshold-filtering"}]},{"@id":"lab:method/threshold-filtering","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"기준선 필터링","@language":"ko"},{"@value":"threshold filtering","@language":"en"}],"skos:definition":[{"@value":"점수가 기준선을 넘은 항목만 남기는 거르기.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/rule-vs-learning"}],"skos:broader":[{"@id":"lab:topic/rule-vs-learning"}],"lab:partOf":[{"@id":"lab:method/robot-journalism"}]},{"@id":"lab:method/robot-journalism","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"로봇 저널리즘","@language":"ko"},{"@value":"robot journalism","@language":"en"}],"skos:definition":[{"@value":"컴퓨터 소프트웨어로 기사를 자동으로 생성하는 기술.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:page":"index","lab:anchor":"#prog","lab:partOf":[{"@id":"lab:product/robo-newsroom"}],"lab:relatedTo":[{"@id":"lab:concept/registered-patent"}],"skos:related":[{"@id":"lab:concept/registered-patent"}]},{"@id":"lab:concept/rank-score","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"순위 점수","@language":"ko"},{"@value":"rank-based score","@language":"en"}],"skos:definition":[{"@value":"단위가 다른 값을 순위로 바꾸어 같은 잣대로 만드는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}],"lab:prerequisiteOf":[{"@id":"lab:metric/value-index"}]},{"@id":"lab:method/ngram-cooccurrence","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"확률 빈도(N-gram) 분석","@language":"ko"},{"@value":"n-gram co-occurrence","@language":"en"}],"skos:altLabel":[{"@value":"N-gram 동시 출현","@language":"ko"}],"skos:definition":[{"@value":"단어가 함께 나오거나 붙어 나오는 비율로 짝을 찾는 분석.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"math","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:prerequisiteOf":[{"@id":"lab:method/keyword-network"}],"lab:relatedTo":[{"@id":"lab:concept/published-patent-application"}],"skos:related":[{"@id":"lab:concept/published-patent-application"}]},{"@id":"lab:method/keyword-network","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"키워드 연결망 분석","@language":"ko"},{"@value":"keyword network analysis","@language":"en"}],"skos:definition":[{"@value":"단어 짝의 세기로 연결망을 그려 관계를 분석하는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"graph","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/knowledge-graph"}],"skos:broader":[{"@id":"lab:topic/knowledge-graph"}],"lab:prerequisiteOf":[{"@id":"lab:metric/volatility-index"}]},{"@id":"lab:metric/volatility-index","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"변동성 설명 지표","@language":"ko"},{"@value":"volatility explanatory index","@language":"en"}],"skos:definition":[{"@value":"뉴스·반응 분석으로 만든, 가격 흔들림을 설명하는 지표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"sequence","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/time-series"}],"skos:broader":[{"@id":"lab:topic/time-series"}],"lab:partOf":[{"@id":"lab:method/robot-journalism"}]},{"@id":"lab:concept/conditional-probability","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"조건부 확률","@language":"ko"},{"@value":"conditional probability","@language":"en"}],"skos:definition":[{"@value":"A가 나온 경우들 가운데 B도 나온 비율 P(B|A).","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"math","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:prerequisiteOf":[{"@id":"lab:method/ngram-cooccurrence"}]},{"@id":"lab:method/pattern-logging","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"시간별 패턴 기록","@language":"ko"},{"@value":"time-series pattern logging","@language":"en"}],"skos:definition":[{"@value":"노드별 생성량·생성 소요시간·사용량을 시간 흐름에 따라 기록하는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"sequence","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/time-series"},{"@id":"lab:topic/monitoring"}],"skos:broader":[{"@id":"lab:topic/time-series"},{"@id":"lab:topic/monitoring"}],"lab:prerequisiteOf":[{"@id":"lab:method/threshold-detection"}]},{"@id":"lab:method/threshold-detection","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"임계값 초과 탐지","@language":"ko"},{"@value":"threshold-based anomaly detection","@language":"en"}],"skos:definition":[{"@value":"특이점에서 임계값을 넘으면 이상 징후로 판단하는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"unsupervised","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/anomaly-detection"}],"skos:broader":[{"@id":"lab:topic/anomaly-detection"}],"lab:prerequisiteOf":[{"@id":"lab:method/risk-broadcast"}],"lab:hasLimitation":[{"@id":"lab:limit/false-alarm"}],"lab:partOf":[{"@id":"lab:product/robo-newsroom"}],"lab:relatedTo":[{"@id":"lab:concept/registered-patent"}],"skos:related":[{"@id":"lab:concept/registered-patent"}]},{"@id":"lab:method/risk-broadcast","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"보안 위험 메시지 전파","@language":"ko"},{"@value":"security risk broadcast","@language":"en"}],"skos:definition":[{"@value":"이상 노드 정보를 담은 보안 위험 메시지를 모든 노드로 보내는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"responsible","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/ai-safety"}],"skos:broader":[{"@id":"lab:topic/ai-safety"}]},{"@id":"lab:concept/standard-deviation","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"표준편차","@language":"ko"},{"@value":"standard deviation","@language":"en"}],"skos:definition":[{"@value":"값들이 평균에서 얼마나 흩어져 있는지 나타내는 수.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"math","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:prerequisiteOf":[{"@id":"lab:method/threshold-detection"}]},{"@id":"lab:limit/false-alarm","@type":["lab:Limitation","skos:Concept"],"skos:prefLabel":[{"@value":"오경보와 놓침의 맞바꿈","@language":"ko"},{"@value":"false alarm vs miss trade-off","@language":"en"}],"skos:definition":[{"@value":"임계값을 낮추면 오경보가, 높이면 놓침이 늘어나는 맞바꿈.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"evaluation","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/precision-recall"}],"skos:broader":[{"@id":"lab:topic/precision-recall"}]},{"@id":"lab:metric/heatwave-intensity","@type":["lab:Metric","skos:Concept"],"skos:prefLabel":[{"@value":"폭염 강도정보(태양광 기반)","@language":"ko"},{"@value":"solar-based heatwave intensity","@language":"en"}],"skos:definition":[{"@value":"태양광 발전량으로 계산한 폭염 강도.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/feature-engineering"}],"skos:broader":[{"@id":"lab:topic/feature-engineering"}],"lab:prerequisiteOf":[{"@id":"lab:method/heat-damage-model"}]},{"@id":"lab:method/heat-damage-model","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"폭염피해 예측 모델 Y = f(X₁, X₂, X₃)","@language":"ko"},{"@value":"heat damage prediction model","@language":"en"}],"skos:definition":[{"@value":"폭염 강도·지역 특징·기상 정보를 합쳐 피해를 예측하는 모델.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/supervised-learning"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"}],"lab:prerequisiteOf":[{"@id":"lab:method/color-risk-map"},{"@id":"lab:method/button-chatbot"}],"lab:partOf":[{"@id":"lab:product/robo-newsroom"}]},{"@id":"lab:method/color-risk-map","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"색상 구분 위험 지도","@language":"ko"},{"@value":"color-coded risk map","@language":"en"}],"skos:definition":[{"@value":"피해 예측값을 색깔 지도로 보여 주는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog"},{"@id":"lab:method/button-chatbot","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"버튼형 폭염 챗봇","@language":"ko"},{"@value":"button-based chatbot","@language":"en"}],"skos:definition":[{"@value":"예측 결과를 버튼형 챗봇으로 알리는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"systems","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:concept/weighted-sum","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"가중 합(Σ)","@language":"ko"},{"@value":"weighted sum","@language":"en"}],"skos:definition":[{"@value":"값마다 중요도(가중치)를 곱해 모두 더한 것.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"math","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/linear-algebra"}],"skos:broader":[{"@id":"lab:topic/linear-algebra"}],"lab:prerequisiteOf":[{"@id":"lab:method/heat-damage-model"}]},{"@id":"lab:concept/polarity-word","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"긍정·부정 방향성 단어","@language":"ko"},{"@value":"polarity words","@language":"en"}],"skos:definition":[{"@value":"글이 좋은 소식인지 나쁜 소식인지 나타내는 단어.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"language","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/tokenization"}],"skos:broader":[{"@id":"lab:topic/tokenization"}],"lab:prerequisiteOf":[{"@id":"lab:method/candidate-matching"}]},{"@id":"lab:method/candidate-matching","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"추천 후보 결정","@language":"ko"},{"@value":"candidate matching","@language":"en"}],"skos:definition":[{"@value":"키워드와 방향성 단어를 담은 정보 행렬로 이미지 후보를 고르는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"representation","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/embedding-space"}],"skos:broader":[{"@id":"lab:topic/embedding-space"}],"lab:prerequisiteOf":[{"@id":"lab:method/harmful-filter"}],"lab:partOf":[{"@id":"lab:product/robo-newsroom"}]},{"@id":"lab:method/harmful-filter","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"유해 이미지 필터","@language":"ko"},{"@value":"harmful image filter","@language":"en"}],"skos:definition":[{"@value":"유해 이미지를 걸러 내는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"ml-basics","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/supervised-learning"},{"@id":"lab:topic/ai-safety"}],"skos:broader":[{"@id":"lab:topic/supervised-learning"},{"@id":"lab:topic/ai-safety"}],"lab:prerequisiteOf":[{"@id":"lab:method/feedback-weight"}]},{"@id":"lab:method/feedback-weight","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"선택 가중치 업데이트","@language":"ko"},{"@value":"feedback weighting","@language":"en"}],"skos:definition":[{"@value":"사용자 선택으로 고른 이미지의 가중치를 높이는 방법.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"rl","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/reward"}],"skos:broader":[{"@id":"lab:topic/reward"}]},{"@id":"lab:concept/set-intersection","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"교집합","@language":"ko"},{"@value":"set intersection","@language":"en"}],"skos:definition":[{"@value":"두 집합에 함께 들어 있는 원소.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:family":"math","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}],"lab:prerequisiteOf":[{"@id":"lab:method/candidate-matching"}]},{"@id":"lab:product/robo-newsroom","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"로보 뉴스룸(가상 제품)","@language":"ko"},{"@value":"Robo Newsroom (fictional product)","@language":"en"}],"skos:definition":[{"@value":"특허 다섯 건을 모듈로 묶은 가상 데이터 뉴스 서비스로, 실제 출시 제품이 아니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"explained","lab:family":"systems","lab:page":"index","lab:anchor":"#prog","lab:broader":[{"@id":"lab:topic/deployment"}],"skos:broader":[{"@id":"lab:topic/deployment"}]},{"@id":"lab:concept/patent-component-map","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"특허 요소 → 제품 부품 대응표","@language":"ko"},{"@value":"patent-to-component mapping","@language":"en"}],"skos:definition":[{"@value":"특허 요소를 제품 부품에 대응시키고 원문 근거와 제품 설계 선택을 나눠 표시한 표.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#prog","lab:partOf":[{"@id":"lab:product/robo-newsroom"}]}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Patent Lab — AbaBot and the Fruit Fly's patent comedy show", "number": "00", "series": "ahnboat Lab · Patent Lab", "about": ["lab:concept/patent", "lab:method/robot-journalism", "lab:method/threshold-detection", "lab:method/heat-damage-model", "lab:method/candidate-matching", "lab:product/robo-newsroom"], "basedOn": [], "educationalLevel": "입문", "creator": [{"name": "Ahn Sangsun", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-12-05", "version": "1.1", "language": ["en"], "license": "https://creativecommons.org/licenses/by-nc/4.0/deed.en", "url": "https://adminmrobo.github.io/patent_lab/index.html", "registry": "KG_00_registry 0.2", "learningResourceType": "interactive explainer", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). AbaBot and the Fruit Fly's patent banter. Patent Lab 00, v1.1.", "title_ko": "특허 연구실 — 주판봇과 초파리의 특허 만담", "series_ko": "ahnboat 연구실 · 특허 연구실", "suggestedCitation_ko": "Ahn Sangsun (2026). 주판봇과 초파리의 특허 만담. 특허 연구실 00, v1.1.", "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer><p>By Ahn Sangsun (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">https://adminmrobo.github.io/who_am_i/who_am_i.html</a>) · CEO, M-Robo Inc.</p><p class="note">Numerical examples are illustrative models, not investment advice or legal opinions. Character art: Lab character pack lab4 1.4 · motion pack fight 1.2.</p></footer>
+</main><script>(function(){var p=document.getElementById('prog');function u(){var h=document.documentElement;p.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%'}addEventListener('scroll',u,{passive:true});u()})();</script><!-- lab-kg:script -->
+<script>
+/* ai-lab-retrofit 휴대판 (색 변수가 없는 페이지에서도 동작) */
+/* ══ KG: 지식 색인(#kg) + 온톨로지·서지 꾸러미(#export) — 공용 모듈 ══
+   데이터 블록: #kg-raw(중립 JSON), #refs-csl(CSL-JSON), #page-meta, #kg-ld(빌드 때 생성)
+   외부 라이브러리 없음. 모든 내보내기는 kg-raw에서 만든다. */
+var KGX=(function(){
+'use strict';
+function $id(i){return document.getElementById(i);}
+function J(id){var e=$id(id); return e?JSON.parse(e.textContent):null;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function el(tag,cls,html){var e=document.createElement(tag); if(cls)e.className=cls; if(html!=null)e.innerHTML=html; return e;}
+
+var TYPE={Concept:['Concept','#82b8ff'],Method:['Method','#5ee39c'],BioAnalogue:['Biological counterpart','#ef5b5b'],Claim:['Claim','#f1b646'],
+  Question:['Open questions','#d672d6'],Limitation:['Limitation','#ff9a7a'],Task:['Challenge','#7fe0c8'],Metric:['Metric','#b9a8ff'],
+  Dataset:['Data','#c9c4a4'],Simulation:['Simulation','#8a88a8'],QuizItem:['Quiz','#6f6d8c'],Work:['Literature','#e0d7a8'],
+  Area:['Area','#eceaf3'],Topic:['Topic','#9d9bb8'],Analogy:['Analogy','#ff86b8'],Term:['Term','#82b8ff'],
+  Theory:['Theory/model','#9ab0d0'],Assumption:['Assumption','#c9b8ff'],Identity:['Identity','#b8a27a'],Standard:['Standard/regulation','#d9a066'],
+  Account:['Account item','#b8a27a'],Indicator:['Official indicator','#7fd1a8'],Distribution:['Probability distribution','#9ab0d0'],Framework:['Analytical framework','#d98c6a']};
+var REL={prerequisiteOf:'Prerequisite',hasLimitation:'Limitation',addressedBy:'Resolved',partOf:'Partial',bioAnalogueOf:'Biological counterpart',
+  contrastsWith:'Contrast',supports:'Supports',assertedIn:'Sources',evaluatedBy:'Evaluated by metric',evaluatedOn:'Evaluated by data',
+  demonstratedBy:'Simulation',raises:'Raises question',relatedTo:'Related',solves:'Solves problem',analogyOf:'Analogy',assesses:'Quiz check',
+  broader:'Parent topic',explainedIn:'Explained at',inspiredBy:'Inspiration',assumes:'Assumption',derivedFrom:'Derived',governedBy:'Criterion',
+  supersededBy:'Superseded by revision',measuredBy:'Measured by metric',appliesIn:'Jurisdiction'};
+function tl(t){return (TYPE[t]||[t])[0];} function tc(t){return (TYPE[t]||[0,'#9d9bb8'])[1];}
+function pn(p){return p.replace(/^lab:/,'');}
+function lab(n){return n.label?(n.label['en']||n.label.en||n.label.ko):n.id;}
+
+/* ── 변환기 ─────────────────────────────────────────── */
+var NS='urn:lab:';
+var CTX={'@vocab':NS,lab:NS,skos:'http://www.w3.org/2004/02/skos/core#',schema:'https://schema.org/',
+  dct:'http://purl.org/dc/terms/',prov:'http://www.w3.org/ns/prov#',rdfs:'http://www.w3.org/2000/01/rdf-schema#'};
+var SKOS_T={Concept:1,Method:1,Task:1,Term:1,Limitation:1,BioAnalogue:1,Metric:1,Area:1,Topic:1,Theory:1,Assumption:1,Identity:1,Account:1,Distribution:1,Framework:1};
+var SCH_T={Work:'schema:ScholarlyArticle',Claim:'schema:Claim',Dataset:'schema:Dataset',QuizItem:'schema:Question',Question:'schema:Question',Simulation:'schema:SoftwareApplication',Standard:'schema:Legislation',Indicator:'schema:StatisticalVariable'};
+function lit(o){var a=[]; Object.keys(o||{}).forEach(function(k){ var v=o[k]; (Array.isArray(v)?v:[v]).forEach(function(x){a.push({'@value':x,'@language':k});});}); return a;}
+function toJsonLd(g,meta){
+  var graph=g.nodes.map(function(n){
+    var t=['lab:'+n.type]; if(SKOS_T[n.type])t.push('skos:Concept'); if(SCH_T[n.type])t.push(SCH_T[n.type]);
+    var o={'@id':n.id,'@type':t,'skos:prefLabel':lit(n.label)};
+    if(n.altLabel)o['skos:altLabel']=lit(n.altLabel);
+    if(n.definition)o['skos:definition']=lit(n.definition);
+    ['level','status','confidence','coverage','family','page','anchor'].forEach(function(k){ if(n[k]!=null)o['lab:'+k]=n[k];});
+    (n.match||[]).forEach(function(m){ var p=m.rel==='exact'?'skos:exactMatch':'skos:closeMatch'; (o[p]=o[p]||[]).push({'@id':m.iri});});
+    return o;});
+  var byS={}; graph.forEach(function(o){byS[o['@id']]=o;});
+  g.edges.forEach(function(e){ var s=byS[e.s]; if(!s)return; var k=e.p; (s[k]=s[k]||[]).push({'@id':e.o});
+    if(e.p==='lab:broader')(s['skos:broader']=s['skos:broader']||[]).push({'@id':e.o});
+    if(e.p==='lab:assertedIn')(s['prov:wasDerivedFrom']=s['prov:wasDerivedFrom']||[]).push({'@id':e.o});
+    if(e.p==='lab:relatedTo')(s['skos:related']=s['skos:related']||[]).push({'@id':e.o}); });
+  if(meta)graph.unshift({'@id':NS+'page/'+meta.number,'@type':['schema:LearningResource','schema:WebPage'],'schema:name':meta.title,
+    'schema:inLanguage':meta.language,'schema:dateCreated':meta.date,'schema:version':meta.version,'dct:isPartOf':meta.series,
+    'schema:about':(meta.about||[]).map(function(a){return {'@id':a};}),'schema:educationalLevel':meta.educationalLevel,
+    'schema:learningResourceType':meta.learningResourceType,'dct:source':(meta.basedOn||[]).map(function(b){return {'@id':'lab:work/'+b};})});
+  return {'@context':CTX,'@graph':graph};
+}
+function ttlS(s){return '"'+String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"').replace(/\n/g,'\\n')+'"';}
+function ttlI(id){return id.indexOf('lab:')===0?'lab:'+id.slice(4).replace(/[^A-Za-z0-9_\-]/g,function(c){return c==='/'?'_':encodeURIComponent(c).replace(/%/g,'_');}):'<'+id+'>';}
+function toTurtle(g){
+  var L=['@prefix lab: <'+NS+'> .','@prefix skos: <http://www.w3.org/2004/02/skos/core#> .','@prefix schema: <https://schema.org/> .',
+    '@prefix prov: <http://www.w3.org/ns/prov#> .',''];
+  var out={}; g.edges.forEach(function(e){(out[e.s]=out[e.s]||[]).push(e);});
+  g.nodes.forEach(function(n){
+    var P=['a lab:'+n.type+(SKOS_T[n.type]?', skos:Concept':'')];
+    Object.keys(n.label||{}).forEach(function(k){P.push('skos:prefLabel '+ttlS(n.label[k])+'@'+k);});
+    Object.keys(n.altLabel||{}).forEach(function(k){[].concat(n.altLabel[k]).forEach(function(v){P.push('skos:altLabel '+ttlS(v)+'@'+k);});});
+    Object.keys(n.definition||{}).forEach(function(k){P.push('skos:definition '+ttlS(n.definition[k])+'@'+k);});
+    if(n.status)P.push('lab:status '+ttlS(n.status)); if(n.level!=null)P.push('lab:level '+n.level);
+    if(n.anchor)P.push('lab:anchor '+ttlS(n.anchor));
+    (out[n.id]||[]).forEach(function(e){P.push(ttlI(e.p)+' '+ttlI(e.o)); if(e.p==='lab:broader')P.push('skos:broader '+ttlI(e.o));});
+    L.push(ttlI(n.id)+'\n  '+P.join(' ;\n  ')+' .\n');});
+  return L.join('\n');
+}
+function csvq(v){v=v==null?'':String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function toNodesCsv(g){return ['id,type,label_ko,label_en,status,level,family,page,anchor,coverage,confidence'].concat(g.nodes.map(function(n){
+  return [n.id,n.type,n.label&&n.label.ko,n.label&&n.label.en,n.status,n.level,n.family,n.page,n.anchor,n.coverage,n.confidence].map(csvq).join(',');})).join('\r\n');}
+function toEdgesCsv(g){return ['source,predicate,target,anchor,confidence'].concat(g.edges.map(function(e){return [e.s,e.p,e.o,e.anchor,e.confidence].map(csvq).join(',');})).join('\r\n');}
+function toMermaid(g){
+  var keep=g.nodes.filter(function(n){return n.type!=='QuizItem'&&n.type!=='Simulation'&&n.type!=='Work';}).slice(0,40);
+  var ix={}; keep.forEach(function(n,i){ix[n.id]='n'+i;});
+  var L=['graph LR']; keep.forEach(function(n){L.push('  '+ix[n.id]+'["'+lab(n).replace(/"/g,"'")+'"]');});
+  g.edges.forEach(function(e){ if(ix[e.s]&&ix[e.o])L.push('  '+ix[e.s]+' -- '+(REL[pn(e.p)]||pn(e.p))+' --> '+ix[e.o]);});
+  return L.join('\n');
+}
+function toProvCsv(g,refs){
+  var R={}; refs.forEach(function(r){R[r.id]=r;});
+  var L=['item,kind,work,loc,confidence,verified,pageAnchor'];
+  g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){ var r=R[s.ref]; var v=r&&r.lab&&r.lab.verified;
+    L.push([n.id,'node',s.ref,s.loc||'',n.confidence,v?(v.title&&v.year&&v.venue?'bib-checked':'partial'):'no',n.anchor].map(csvq).join(','));});});
+  g.edges.forEach(function(e){ if(e.p==='lab:assertedIn')L.push([e.s+' '+e.p+' '+e.o,'edge',e.o.replace('lab:work/',''),'',e.confidence,'',e.anchor].map(csvq).join(','));});
+  return L.join('\r\n');
+}
+/* CSL → BibTeX · RIS · 문장 */
+var BIBT={'article-journal':'article','paper-conference':'inproceedings','book':'book','chapter':'incollection','webpage':'misc','dataset':'misc','report':'techreport','thesis':'phdthesis','software':'misc'};
+var RIST={'article-journal':'JOUR','paper-conference':'CPAPER','book':'BOOK','chapter':'CHAP','webpage':'ELEC','dataset':'DATA','report':'RPRT','thesis':'THES','software':'COMP'};
+function names(a){return (a||[]).map(function(p){return p.literal||(p.family+(p.given?', '+p.given:''));});}
+function yr(r){return r.issued&&r.issued['date-parts']&&r.issued['date-parts'][0][0];}
+function toBib(r){var f=[],add=function(k,v){ if(v!==undefined&&v!==null&&v!=='')f.push('  '+k+' = {'+v+'}');};
+  add('title',r.title); add('author',names(r.author).map(function(n){return n==='et al.'?'others':n;}).join(' and ')); add('year',yr(r));
+  add(r.type==='article-journal'?'journal':'booktitle',r['container-title']); add('volume',r.volume); add('number',r.issue);
+  add('pages',(r.page||'').replace('-','--')); add('publisher',r.publisher); add('doi',r.DOI); add('url',r.URL);
+  if(r.lab&&r.lab.note)add('note',r.lab.note);
+  return '@'+(BIBT[r.type]||'misc')+'{'+r.id+',\n'+f.join(',\n')+'\n}';}
+function toRis(r){var L=['TY  - '+(RIST[r.type]||'GEN')],add=function(t,v){ if(v)L.push(t+'  - '+v);};
+  add('TI',r.title); names(r.author).forEach(function(n){add('AU',n);}); add('PY',yr(r)); add('T2',r['container-title']);
+  add('VL',r.volume); add('IS',r.issue); var pg=(r.page||'').split('-'); add('SP',pg[0]); add('EP',pg[1]); add('DO',r.DOI); add('UR',r.URL);
+  if(r.lab&&r.lab.note)add('N1',r.lab.note); L.push('ER  - '); return L.join('\r\n');}
+function toText(r){ var a=names(r.author), first=a[0]?a[0].split(',')[0]:''; var au=a.length>2||a.indexOf('et al.')>=0?first+' et al.':a.map(function(x){return x.split(',')[0];}).join(' & ');
+  return au+' ('+(yr(r)||'n.d.')+'). '+r.title+'. '+(r['container-title']||'')+(r.volume?', '+r.volume:'')+(r.issue?'('+r.issue+')':'')+(r.page?', '+r.page:'')+'.'+(r.DOI?' https://doi.org/'+r.DOI:'');}
+function pageBib(m){var f=['  title = {'+m.title+'}','  year = {'+m.date.slice(0,4)+'}','  howpublished = {'+m.series+' '+m.number+', v'+m.version+'}'];
+  if(m.creator&&m.creator.length&&m.creator[0].name)f.unshift('  author = {'+m.creator.map(function(c){return c.name;}).join(' and ')+'}'); if(m.url)f.push('  url = {'+m.url+'}');
+  return '@misc{lab_page_'+m.number+',\n'+f.join(',\n')+'\n}';}
+function pageRis(m){var L=['TY  - ELEC','TI  - '+m.title]; (m.creator||[]).forEach(function(c){ if(c.name)L.push('AU  - '+c.name);}); L.push('PY  - '+m.date.slice(0,4),'T2  - '+m.series,'ET  - '+m.version); if(m.url)L.push('UR  - '+m.url); L.push('ER  - '); return L.join('\r\n');}
+function pageText(m){ var who=(m.creator||[]).filter(function(c){return c.name;}).map(function(c){return c.name;}).join(', ')||'{author}';
+  return who+' ('+m.date.slice(0,4)+'). '+m.title+'. '+m.series+' '+m.number+', v'+m.version+'.'+(m.url?' '+m.url:'');}
+
+/* ── ZIP (압축 없음) ─────────────────────────────────── */
+var CRC=(function(){var t=[],c;for(var n=0;n<256;n++){c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}
+  return function(u8){var x=0xFFFFFFFF;for(var i=0;i<u8.length;i++)x=t[(x^u8[i])&255]^(x>>>8);return (x^0xFFFFFFFF)>>>0;};})();
+function makeZip(files){
+  var enc=new TextEncoder(),parts=[],central=[],off=0;
+  function u16(v){return [v&255,(v>>8)&255];} function u32(v){return [v&255,(v>>8)&255,(v>>16)&255,(v>>>24)&255];}
+  files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.text),crc=CRC(data);
+    var head=[].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0));
+    parts.push(new Uint8Array(head),name,data);
+    central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(0),u16(0),u32(crc),u32(data.length),u32(data.length),
+      u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+    off+=head.length+name.length+data.length;});
+  var cdLen=0; central.forEach(function(c){parts.push(c); cdLen+=c.length;});
+  parts.push(new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(cdLen),u32(off),u16(0))));
+  return new Blob(parts,{type:'application/zip'});
+}
+/* 내려받기: claude.ai 아티팩트 안에서는 downloads 능력, 파일로 열면 일반 링크 */
+var DLP=(window.claude&&typeof window.claude.use==='function')?window.claude.use('downloads').catch(function(){return null;}):Promise.resolve(null);
+var OKX=/\.(json|txt|csv|md|zip|html|svg|pdf)$/i;
+function anchorSave(blob,name){var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+  document.body.appendChild(a); a.click(); setTimeout(function(){URL.revokeObjectURL(a.href); a.remove();},800);}
+function download(blob,name){
+  return DLP.then(function(d){
+    if(!d){anchorSave(blob,name); return;}
+    var fn=OKX.test(name)?name:name+'.txt';   // .bib .ris .ttl .jsonld 은 .txt를 붙여 저장 (확장자만 지우면 원래 형식)
+    return d.save({filename:fn,data:blob}).catch(function(e){ if(e&&e.code==='declined')return;
+      if(e&&(e.code==='unavailable'||e.code==='not_granted'))anchorSave(blob,name);
+      else console.warn('Save failed',e&&e.code);});
+  });
+}
+function dlText(text,name,type){download(new Blob([text],{type:(type||'text/plain')+';charset=utf-8'}),name);}
+
+/* ── 범위 ───────────────────────────────────────────── */
+function filterScope(KG,scope){
+  if(scope==='all')return KG;
+  var keepT={terms:{Concept:1,Method:1,BioAnalogue:1,Limitation:1,Task:1,Metric:1,Dataset:1},
+             claims:{Claim:1,Work:1},prereq:null}[scope];
+  var nodes,edges;
+  if(scope==='prereq'){ edges=KG.edges.filter(function(e){return e.p==='lab:prerequisiteOf'||e.p==='lab:hasLimitation'||e.p==='lab:addressedBy';});
+    var ids={}; edges.forEach(function(e){ids[e.s]=1;ids[e.o]=1;}); nodes=KG.nodes.filter(function(n){return ids[n.id];}); }
+  else { nodes=KG.nodes.filter(function(n){return keepT[n.type];}); var ix={}; nodes.forEach(function(n){ix[n.id]=1;});
+    if(scope==='claims'){ KG.edges.forEach(function(e){ if(e.p==='lab:supports'&&ix[e.s])ix[e.o]=2;});
+      nodes=KG.nodes.filter(function(n){return ix[n.id];}); }
+    edges=KG.edges.filter(function(e){return ix[e.s]&&(ix[e.o]||/^lab:(topic|area)\//.test(e.o));}); }
+  return {version:KG.version,page:KG.page,scope:scope,nodes:nodes,edges:edges};
+}
+function readme(meta,g,refs){
+  var un=refs.filter(function(r){var v=r.lab&&r.lab.verified; return !v||Object.keys(v).some(function(k){return !v[k];});});
+  return ['Ontology & bibliography package — '+meta.title,'Series: '+meta.series+' '+meta.number+' · Version '+meta.version+' · Created '+meta.date,'',
+   'Scope: '+(g.scope||'all')+' · Nodes '+g.nodes.length+' · Relations '+g.edges.length+' · References '+refs.length,'',
+   '[Files]','manifest.json list · page_meta.json page bibliography · kg.json neutral graph (source) · kg.jsonld JSON-LD · kg.ttl Turtle',
+   'nodes.csv / edges.csv tables (UTF-8 BOM) · references.csl.json reference source · references.bib BibTeX · references.ris RIS',
+   'provenance.csv claim↔reference mapping · mermaid.md for diagrams','',
+   '[Cite this page]',pageText(meta),'',
+   '[needs checking]',(un.length?un.map(function(r){var v=r.lab.verified;return '- '+r.id+': '+Object.keys(v).filter(function(k){return !v[k];}).join(', ');}).join('\n'):'- All bibliography entries verified'),
+   '- The source locations (page/figure numbers) of claims are still empty. Check the source and fill in loc in provenance.csv.',
+   '- Page author name, license and public URL are left blank. The user should fill them in.','',
+   '[Rule] The lab: prefix IRI is '+NS+' (provisional). Only verified external ontology IDs are added as skos:exactMatch/closeMatch.',
+   '[Note] The skeleton areas (lab:topic/*, lab:area/*) are the author\'s draft, not an official classification.'].join('\n');
+}
+function buildPackage(scope){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); var g=filterScope(KG,scope);
+  var used={}; g.nodes.forEach(function(n){(n.source||[]).forEach(function(s){used[s.ref]=1;}); if(n.type==='Work')used[n.id.replace('lab:work/','')]=1;});
+  var refs=scope==='all'?REF:REF.filter(function(r){return used[r.id];});
+  var files=[{name:'page_meta.json',text:JSON.stringify(META,null,2)},{name:'kg.json',text:JSON.stringify(g,null,2)},
+    {name:'kg.jsonld',text:JSON.stringify(toJsonLd(g,META),null,2)},{name:'kg.ttl',text:toTurtle(g)},
+    {name:'nodes.csv',text:'﻿'+toNodesCsv(g)},{name:'edges.csv',text:'﻿'+toEdgesCsv(g)},
+    {name:'references.csl.json',text:JSON.stringify(refs,null,2)},{name:'references.bib',text:[pageBib(META)].concat(refs.map(toBib)).join('\n\n')},
+    {name:'references.ris',text:[pageRis(META)].concat(refs.map(toRis)).join('\r\n')},{name:'provenance.csv',text:'﻿'+toProvCsv(g,refs)},
+    {name:'mermaid.md',text:'```mermaid\n'+toMermaid(g)+'\n```\n'},{name:'README.txt',text:readme(META,g,refs)}];
+  files.unshift({name:'manifest.json',text:JSON.stringify({package:'lab-kg',packageVersion:'1.0',page:META.number,pageId:KG.page,pageVersion:META.version,
+    registry:META.registry||'',created:META.date,scope:scope,counts:{nodes:g.nodes.length,edges:g.edges.length,refs:refs.length},
+    files:files.map(function(f){return f.name;})},null,2)});
+  return files;
+}
+
+/* ── 공통 화면 조각 ─────────────────────────────────── */
+var CSS='.kgx-sec{background:var(--bg,#13141f);color:var(--text,#eceaf3);padding:48px 0;font-family:inherit}.kgx-sec .kgx-wrap{max-width:1080px;margin:0 auto;padding:0 16px}.kgx-sec h2{margin:0 0 6px;font-size:24px}.kgx-sec .kgx-sub{color:var(--muted,#9d9bb8);margin:0 0 18px}\
+\
+.kgx .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}\
+.kgx input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);color:var(--text,#eceaf3);border-radius:8px;padding:8px 12px;font:inherit;font-size:15px}\
+.kgx .tchip{font-size:12.5px;border-radius:999px;padding:3px 10px;border:1px solid var(--rule,#363a52);background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);cursor:pointer}\
+.kgx .tchip[aria-pressed=true]{color:#13141f;font-weight:700}\
+.kgx .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px}\
+@media (max-width:860px){.kgx .grid2{grid-template-columns:1fr}}\
+.kgx .list{max-height:520px;overflow:auto;border:1px solid var(--rule,#363a52);border-radius:10px;background:var(--panel,#1c1e2d)}\
+.kgx .it{padding:10px 14px;border-bottom:1px solid var(--rule,#363a52);cursor:pointer}\
+.kgx .it:last-child{border-bottom:0}.kgx .it:hover{background:var(--panel2,#25283a)}\
+.kgx .it.sel{background:var(--panel2,#25283a);box-shadow:inset 3px 0 0 var(--gfp,#5ee39c)}\
+.kgx .it .h{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}\
+.kgx .it .nm{font-weight:700}.kgx .it .en{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .ty{font-size:11.5px;border-radius:5px;padding:0 6px;color:#13141f;font-weight:700;white-space:nowrap}\
+.kgx .it .df{color:#d7d4e6;font-size:14px;margin:3px 0 0}\
+.kgx .it .more{display:none;margin-top:6px;font-size:13.5px;color:var(--muted,#9d9bb8)}.kgx .it.sel .more{display:block}\
+.kgx .it a{color:var(--gfp,#5ee39c)}\
+.kgx .rel{display:inline-block;margin:2px 6px 2px 0;padding:1px 8px;border-radius:6px;background:var(--bg,#13141f);border:1px solid var(--rule,#363a52);font-size:12.5px;cursor:pointer;color:var(--text,#eceaf3)}\
+.kgx .gbox{position:relative;border:1px solid var(--rule,#363a52);border-radius:10px;background:#101119;overflow:hidden}\
+.kgx .gbox canvas{display:block;width:100%;height:420px}\
+.kgx .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--muted,#9d9bb8);margin-top:8px}\
+.kgx .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}\
+.kgx .path{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\
+.kgx .path span.s{background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:8px;padding:4px 10px;font-size:14px}\
+.kgx .path span.a{color:var(--muted,#9d9bb8)}.kgx .path span.lim{border-color:#ff9a7a;color:#ffbda8}\
+.kgx .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}\
+.kgx .stats div{background:var(--panel,#1c1e2d);border:1px solid var(--rule,#363a52);border-radius:10px;padding:10px 12px}\
+.kgx .stats b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kgx .stats span{color:var(--muted,#9d9bb8);font-size:13px}\
+.kgx .say{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px}\
+.kgx .say .who{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#13141f}\
+.kgx .say p{margin:0;background:var(--panel2,#25283a);border:1px solid var(--rule,#363a52);border-radius:12px;padding:10px 14px;font-size:15px}\
+.kgx .refs .r{padding:12px 14px;border-bottom:1px solid var(--rule,#363a52)}.kgx .refs .r:last-child{border-bottom:0}\
+.kgx .badge{display:inline-block;font-size:11.5px;border-radius:5px;padding:0 6px;margin-left:6px;font-weight:700}\
+.kgx .badge.ok{background:var(--gfp,#5ee39c);color:#0d2419}.kgx .badge.no{background:transparent;border:1px solid var(--amber,#f1b646);color:var(--amber,#f1b646)}\
+.kgx .badge.role{background:var(--panel2,#25283a);color:var(--muted,#9d9bb8);border:1px solid var(--rule,#363a52)}\
+.kgx pre.cite{white-space:pre-wrap;word-break:break-word;background:#101119;border:1px solid var(--rule,#363a52);border-radius:8px;padding:10px 12px;font-size:13px;margin:8px 0;max-height:220px;overflow:auto}\
+.kgx .files{display:flex;flex-wrap:wrap;gap:6px}\
+.kgx .todo li{margin:4px 0;color:#d7d4e6}\
+.kgx h3{font-size:17px;margin:20px 0 8px}\
+';
+function addCss(){ if($id('kgx-css'))return; var s=el('style'); s.id='kgx-css'; s.textContent=CSS; document.head.appendChild(s);}
+function copy(text,btn){ function ok(){var o=btn.textContent; btn.textContent='Copied'; setTimeout(function(){btn.textContent=o;},1200);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fallback);} else fallback();
+  function fallback(){var p=btn.parentNode.parentNode.querySelector('pre.cite'); if(p){var r=document.createRange(); r.selectNodeContents(p); var s=getSelection(); s.removeAllRanges(); s.addRange(r);} btn.textContent='Selected — Ctrl+C';}}
+
+/* ── 지식 색인 ──────────────────────────────────────── */
+function mountIndex(root){
+  var KG=J('kg-raw'); var N={},OUT={},IN={};
+  KG.nodes.forEach(function(n){N[n.id]=n;OUT[n.id]=[];IN[n.id]=[];});
+  KG.edges.forEach(function(e){ if(OUT[e.s])OUT[e.s].push(e); if(IN[e.o])IN[e.o].push(e);});
+  var types=Object.keys(KG.nodes.reduce(function(a,n){a[n.type]=(a[n.type]||0)+1;return a;},{}));
+  var count={}; KG.nodes.forEach(function(n){count[n.type]=(count[n.type]||0)+1;});
+  var on={}; types.forEach(function(t){on[t]=t!=='QuizItem'&&t!=='Simulation'&&t!=='Work';});
+  var sel=null,q='';
+  root.classList.add('kgx');
+  var topics=0; KG.edges.forEach(function(e){if(e.p==='lab:broader')topics++;});
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';}), csrc=claims.filter(function(n){return (n.source||[]).length;}).length;
+  root.innerHTML='<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Items (nodes)</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div>'+
+    '<div><b>'+(count.Concept||0)+(count.Method||0)+'</b><span>Concepts/methods</span></div><div><b>'+(count.BioAnalogue||0)+'</b><span>Biological counterparts</span></div>'+
+    '<div><b>'+csrc+'/'+claims.length+'</b><span>Sourced claims</span></div><div><b>'+topics+'</b><span>Links to skeleton topics</span></div></div>'+
+    '<div class="tools"><input type="search" placeholder="Search — weight, overfitting, Kenyon, odor memory notes …" aria-label="Search the knowledge index"></div>'+
+    '<div class="tools chips" role="group" aria-label="Type"></div>'+
+    '<div class="grid2"><div class="list" role="listbox" aria-label="Search results"></div>'+
+    '<div><div class="gbox"><canvas aria-label="Graph of the selected item and its neighbors"></canvas></div><div class="legend"></div>'+
+    '<p class="note gnote">Pick an item to see only its direct neighbors. You can also click a point in the graph.</p></div></div>'+
+    '<h3>Learning path — the chain of prerequisites and limits</h3><div class="path ladder"></div>'+
+    '<h3>Open questions · needs checking</h3><ul class="todo qs"></ul>';
+  // 칸 수 계산 오류 방지: 개념+방법 합
+  root.querySelector('.stats div:nth-child(3) b').textContent=(count.Concept||0)+(count.Method||0);
+  var inp=root.querySelector('input'), chips=root.querySelector('.chips'), list=root.querySelector('.list'), cv=root.querySelector('canvas');
+  types.forEach(function(t){var b=el('button','tchip',tl(t)+' '+count[t]); b.type='button'; b.setAttribute('aria-pressed',on[t]);
+    if(on[t])b.style.background=tc(t),b.style.borderColor=tc(t);
+    b.onclick=function(){on[t]=!on[t]; b.setAttribute('aria-pressed',on[t]); b.style.background=on[t]?tc(t):''; b.style.borderColor=on[t]?tc(t):''; render();};
+    chips.appendChild(b);});
+  var lg=root.querySelector('.legend'); types.forEach(function(t){lg.insertAdjacentHTML('beforeend','<span><i style="background:'+tc(t)+'"></i>'+tl(t)+'</span>');});
+  lg.insertAdjacentHTML('beforeend','<span>── Arrow: relation direction</span>');
+  inp.addEventListener('input',function(){q=inp.value.trim().toLowerCase(); render();});
+  function hay(n){return [n.id,n.label&&n.label.ko,n.label&&n.label.en,n.definition&&n.definition.ko,n.altLabel&&[].concat(n.altLabel.ko||[]).join(' ')].join(' ').toLowerCase();}
+  function relHtml(n){
+    var h=[]; OUT[n.id].forEach(function(e){ var o=N[e.o]; var nm=o?lab(o):((KG.topicLabels||{})[e.o]||e.o.replace(/^lab:(topic|area)\//,'').replace(/-/g,' '));
+      h.push('<span class="rel" data-go="'+esc(o?e.o:'')+'">'+esc(REL[pn(e.p)]||pn(e.p))+' → '+esc(nm)+'</span>');});
+    IN[n.id].forEach(function(e){ var s=N[e.s]; if(!s)return; h.push('<span class="rel" data-go="'+esc(e.s)+'">'+esc(lab(s))+' → '+esc(REL[pn(e.p)]||pn(e.p))+'</span>');});
+    return h.join('');}
+  function render(){
+    var arr=KG.nodes.filter(function(n){return on[n.type]&&(!q||hay(n).indexOf(q)>=0);});
+    list.innerHTML=arr.length?'':'<div class="it">No matching items. Check that the type chips aren\'t switched off.</div>';
+    arr.forEach(function(n){var d=el('div','it'+(sel===n.id?' sel':'')); d.setAttribute('role','option'); d.dataset.id=n.id;
+      var alt=n.altLabel&&n.altLabel.ko?' · '+[].concat(n.altLabel.ko).join(', '):'';
+      var src=(n.source||[]).length?' · Source '+n.source.length:'';
+      d.innerHTML='<div class="h"><span class="ty" style="background:'+tc(n.type)+'">'+tl(n.type)+'</span><span class="nm">'+esc(lab(n))+'</span><span class="en">'+esc((n.label&&n.label.en)||'')+esc(alt)+'</span></div>'+
+        (n.definition?'<p class="df">'+esc(n.definition['en']||n.definition.ko)+'</p>':'')+
+        '<div class="more">'+(n.anchor?'<a href="'+n.anchor+'">Go to explanation →</a>':'')+' <span>'+esc(src)+(n.confidence&&n.confidence!=='high'?' · Confidence '+n.confidence:'')+'</span><div style="margin-top:6px">'+relHtml(n)+'</div></div>';
+      d.onclick=function(ev){var g=ev.target.closest('.rel'); if(g){ if(g.dataset.go)pick(g.dataset.go,true); ev.stopPropagation(); return;}
+        if(ev.target.tagName==='A')return; pick(n.id);};
+      list.appendChild(d);});
+    draw();
+  }
+  function pick(id,scroll){ sel=id; var n=N[id]; if(n&&!on[n.type]){on[n.type]=true; var b=[].slice.call(chips.children)[types.indexOf(n.type)]; b.setAttribute('aria-pressed',true); b.style.background=tc(n.type); b.style.borderColor=tc(n.type);}
+    if(scroll&&q){q='';inp.value='';} render(); var it=list.querySelector('.it.sel'); if(it)it.scrollIntoView({block:'nearest'});}
+  // 그래프
+  var G={pts:[]};
+  function layout(){
+    var center=sel||KG.edges.reduce(function(best,e){return best;},null);
+    var ids={},pts=[];
+    if(!sel){ // 개요: 퀴즈·시뮬·문헌 빼고 연결 많은 순 최대 60
+      var deg={}; KG.edges.forEach(function(e){deg[e.s]=(deg[e.s]||0)+1;deg[e.o]=(deg[e.o]||0)+1;});
+      KG.nodes.filter(function(n){return on[n.type];}).sort(function(a,b){return (deg[b.id]||0)-(deg[a.id]||0);}).slice(0,60).forEach(function(n){ids[n.id]=1;});
+    } else { ids[sel]=1; OUT[sel].forEach(function(e){if(N[e.o])ids[e.o]=1;}); IN[sel].forEach(function(e){ids[e.s]=1;}); }
+    var r=mulberry(7); Object.keys(ids).forEach(function(id){pts.push({id:id,x:r()-.5,y:r()-.5,vx:0,vy:0});});
+    var ix={}; pts.forEach(function(p,i){ix[p.id]=i;});
+    var es=KG.edges.filter(function(e){return ix[e.s]!=null&&ix[e.o]!=null;});
+    for(var it=0;it<220;it++){
+      for(var i=0;i<pts.length;i++)for(var j=i+1;j<pts.length;j++){var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy+1e-4,f=0.0016/d2;
+        a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f;}
+      es.forEach(function(e){var a=pts[ix[e.s]],b=pts[ix[e.o]],dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+1e-6,f=(d-0.22)*0.04;
+        a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f;});
+      pts.forEach(function(p){ if(p.id===sel){p.x*=.9;p.y*=.9;} p.vx-=p.x*0.004;p.vy-=p.y*0.004; p.x+=p.vx;p.y+=p.vy;p.vx*=.6;p.vy*=.6;});
+    }
+    G={pts:pts,es:es,ix:ix};
+  }
+  function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function draw(){
+    layout(); var dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||600, H=cv.clientHeight||420;
+    cv.width=W*dpr; cv.height=H*dpr; var c=cv.getContext('2d'); c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,W,H);
+    var xs=G.pts.map(function(p){return p.x;}),ys=G.pts.map(function(p){return p.y;});
+    var mx=Math.min.apply(0,xs),Mx=Math.max.apply(0,xs),my=Math.min.apply(0,ys),My=Math.max.apply(0,ys);
+    var pad=54, sx=(W-2*pad)/Math.max(1e-3,Mx-mx), sy=(H-2*pad)/Math.max(1e-3,My-my);
+    G.pts.forEach(function(p){p.X=pad+(p.x-mx)*sx; p.Y=pad+(p.y-my)*sy; if(G.pts.length===1){p.X=W/2;p.Y=H/2;}});
+    c.lineWidth=1;
+    G.es.forEach(function(e){var a=G.pts[G.ix[e.s]],b=G.pts[G.ix[e.o]]; var hot=sel&&(e.s===sel||e.o===sel);
+      c.strokeStyle=hot?'rgba(236,234,243,.55)':'rgba(157,155,184,.22)'; c.beginPath(); c.moveTo(a.X,a.Y); c.lineTo(b.X,b.Y); c.stroke();
+      var ang=Math.atan2(b.Y-a.Y,b.X-a.X), ex=b.X-Math.cos(ang)*9, ey=b.Y-Math.sin(ang)*9;
+      c.fillStyle=c.strokeStyle; c.beginPath(); c.moveTo(ex,ey); c.lineTo(ex-Math.cos(ang-.4)*7,ey-Math.sin(ang-.4)*7); c.lineTo(ex-Math.cos(ang+.4)*7,ey-Math.sin(ang+.4)*7); c.fill();
+      if(sel&&hot&&G.pts.length<26){c.fillStyle='#9d9bb8'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='center';
+        c.fillText(REL[pn(e.p)]||pn(e.p),(a.X+b.X)/2,(a.Y+b.Y)/2-4);} });
+    c.textAlign='center'; c.font='12.5px '+getComputedStyle(document.body).fontFamily;
+    G.pts.forEach(function(p){var n=N[p.id]; var R=p.id===sel?9:6; c.fillStyle=tc(n.type); c.beginPath(); c.arc(p.X,p.Y,R,0,7); c.fill();
+      if(p.id===sel){c.strokeStyle='#eceaf3';c.lineWidth=2;c.stroke();c.lineWidth=1;}
+      var t=lab(n); if(t.length>14)t=t.slice(0,13)+'…'; c.fillStyle=p.id===sel?'#fff':'#d7d4e6'; c.fillText(t,p.X,p.Y-R-5);});
+    c.fillStyle='rgba(241,182,70,.9)'; c.font='11px '+getComputedStyle(document.body).fontFamily; c.textAlign='left';
+    c.fillText(sel?'Neighbors '+(G.pts.length-1)+'items':'Overview — most connected items '+G.pts.length+'items',10,18);
+  }
+  cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),x=ev.clientX-r.left,y=ev.clientY-r.top,best=null,bd=400;
+    G.pts.forEach(function(p){var d=(p.X-x)*(p.X-x)+(p.Y-y)*(p.Y-y); if(d<bd){bd=d;best=p;}}); if(best)pick(best.id,true);});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(draw,150);});
+  // 사다리 경로
+  var lad=root.querySelector('.ladder'), chainE=KG.edges.filter(function(e){return (e.p==='lab:prerequisiteOf'&&N[e.s].type==='Method'&&N[e.o]&&N[e.o].type==='Method');});
+  var nexts={},has={}; chainE.forEach(function(e){nexts[e.s]=e.o;has[e.o]=1;});
+  var start=Object.keys(nexts).filter(function(k){return !has[k];})[0], seen={};
+  var html=[]; for(var cur=start;cur&&!seen[cur];cur=nexts[cur]){ seen[cur]=1;
+    html.push('<span class="s" data-go="'+cur+'" style="border-color:'+tc('Method')+'">'+esc(lab(N[cur]))+'</span>');
+    var lim=OUT[cur].filter(function(e){return e.p==='lab:hasLimitation';})[0];
+    if(lim)html.push('<span class="a">→ Limit</span><span class="s lim" data-go="'+lim.o+'">'+esc(lab(N[lim.o]))+'</span>');
+    if(nexts[cur])html.push('<span class="a">→ Resolution</span>');}
+  lad.innerHTML=html.length?html.join(''):'<span class="note">This page has no learning chain.</span>';
+  lad.addEventListener('click',function(ev){var s=ev.target.closest('[data-go]'); if(s)pick(s.dataset.go,true);});
+  var qs=root.querySelector('.qs'); KG.nodes.filter(function(n){return n.type==='Question';}).forEach(function(n){
+    var li=el('li',null,'<b>'+esc(lab(n))+'</b>'+(n.definition?' — '+esc(n.definition['en']||n.definition.ko):'')+(n.confidence==='low'?' <span class="badge no">needs checking</span>':'')+(n.anchor?' <a href="'+n.anchor+'" style="color:var(--gfp,#5ee39c)">Main text</a>':''));
+    qs.appendChild(li);});
+  render();
+}
+
+/* ── 꾸러미 ─────────────────────────────────────────── */
+function mountExport(root){
+  var KG=J('kg-raw'),REF=J('refs-csl'),META=J('page-meta'); root.classList.add('kgx');
+  var verifiedAll=function(r){var v=r.lab&&r.lab.verified; return v&&Object.keys(v).every(function(k){return v[k];});};
+  var vb=REF.filter(verifiedAll).length;
+  var claims=KG.nodes.filter(function(n){return n.type==='Claim';});
+  var todo=[]; REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; Object.keys(v).forEach(function(k){if(!v[k])todo.push(r.id+' — '+k+' unverified (left blank)');});});
+  todo.push('Source locations (page/figure numbers) of '+claims.length+' claims — the loc column in provenance.csv is empty');
+  todo.push('Page author name, license, public URL — left blank in page_meta.json');
+  var sup={}; KG.edges.forEach(function(e){ if(e.p==='lab:assertedIn'){var k=e.o.replace('lab:work/',''); (sup[k]=sup[k]||[]).push(e.s);} });
+  KG.nodes.forEach(function(n){(n.source||[]).forEach(function(s){(sup[s.ref]=sup[s.ref]||[]); if(sup[s.ref].indexOf(n.id)<0)sup[s.ref].push(n.id);});});
+  var N={}; KG.nodes.forEach(function(n){N[n.id]=n;});
+  root.innerHTML='<div class="say"><div class="who" style="background:var(--c-asst,#ff86b8)">Assistant</div><p>I left unsourced claims out of the package. The '+todo.length+' items for a person to check are below.</p></div>'+
+    '<div class="stats"><div><b>'+KG.nodes.length+'</b><span>Nodes</span></div><div><b>'+KG.edges.length+'</b><span>Relations</span></div><div><b>'+REF.length+'</b><span>References</span></div>'+
+    '<div><b>'+Math.round(100*vb/Math.max(1,REF.length))+'%</b><span>References fully verified</span></div>'+
+    '<div><b>'+Math.round(100*claims.filter(function(n){return (n.source||[]).length;}).length/Math.max(1,claims.length))+'%</b><span>Sourced claims</span></div></div>'+
+    '<h3>Cite this page</h3><div class="tools"><button class="tchip cf" data-f="text" aria-pressed="true" style="background:var(--gfp,#5ee39c);border-color:var(--gfp,#5ee39c)">Plain text</button><button class="tchip cf" data-f="bib" aria-pressed="false">BibTeX</button><button class="tchip cf" data-f="ris" aria-pressed="false">RIS</button><button class="bt cp" type="button">Copy</button></div><pre class="cite pc"></pre>'+
+    '<h3>References — verification badges and the concepts they support</h3><div class="refs list"></div>'+
+    '<h3>Choose scope and format</h3><div class="tools sc" role="group" aria-label="Scope"></div><div class="tools"><button class="bt primary zip" type="button">Download package ZIP</button><span class="note zc"></span></div>'+
+    '<div class="files"></div><p class="note">If you download individual files on claude.ai, .bib·.ris·.ttl·.jsonld files get .txt added to the end (delete just the trailing .txt to restore the original format). Files inside the ZIP keep their original names.</p>'+
+    (META.seeAlso?'<p class="note">To merge packages from several pages and compare them against the area map → <a style="color:var(--gfp,#5ee39c)" href="'+esc(META.seeAlso)+'"'+(/^https?:/.test(META.seeAlso)?' target="_blank" rel="noopener"':'')+'>Merge area maps (KG_00)</a></p>':'')+
+    '<h3>Items for a person to check</h3><ul class="todo">'+todo.map(function(t){return '<li>'+esc(t)+'</li>';}).join('')+'</ul>'+
+    '<p class="note">Package version 1.0 · Created '+esc(META.date)+' · Registry '+esc(META.registry||'KG_00_registry (prototype)')+' · lab: prefix '+NS+' (provisional) · skeleton topics (lab:topic/*) are the author\'s draft</p>';
+  var fmt='text', pc=root.querySelector('.pc');
+  function cite(){pc.textContent=fmt==='bib'?pageBib(META):fmt==='ris'?pageRis(META):pageText(META);}
+  [].forEach.call(root.querySelectorAll('.cf'),function(b){b.onclick=function(){fmt=b.dataset.f; [].forEach.call(root.querySelectorAll('.cf'),function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); cite();};});
+  root.querySelector('.cp').onclick=function(){copy(pc.textContent,this);}; cite();
+  var RL=root.querySelector('.refs');
+  REF.forEach(function(r){var v=r.lab&&r.lab.verified||{}; var bad=Object.keys(v).filter(function(k){return !v[k];});
+    var d=el('div','r','<div>'+esc(toText(r))+'<span class="badge role">'+esc({primary:'Primary source',background:'Background',data:'Data',figure:'Figure'}[r.lab&&r.lab.role]||'Background')+'</span>'+
+      (bad.length?'<span class="badge no">needs checking: '+esc(bad.join(', '))+'</span>':'<span class="badge ok">Bibliography verified</span>')+'</div>'+
+      '<div style="margin-top:6px">'+(sup[r.id]||[]).map(function(id){var n=N[id]; return n?'<a class="rel" href="'+(n.anchor||'#kg')+'">'+esc(lab(n))+'</a>':'';}).join('')+'</div>');
+    RL.appendChild(d);});
+  var scope='all', SC=root.querySelector('.sc'), zc=root.querySelector('.zc');
+  [['all','All'],['terms','Concepts and methods only'],['claims','Claims + sources only'],['prereq','Prerequisites only']].forEach(function(s,i){
+    var b=el('button','tchip',s[1]); b.type='button'; b.setAttribute('aria-pressed',i===0); if(i===0)b.style.background='var(--gfp,#5ee39c)',b.style.borderColor='var(--gfp,#5ee39c)';
+    b.onclick=function(){scope=s[0]; [].forEach.call(SC.children,function(x){var o=x===b; x.setAttribute('aria-pressed',o); x.style.background=o?'var(--gfp,#5ee39c)':''; x.style.borderColor=o?'var(--gfp,#5ee39c)':'';}); info();};
+    SC.appendChild(b);});
+  var FL=root.querySelector('.files');
+  function info(){var f=buildPackage(scope), m=JSON.parse(f[0].text); zc.textContent='Nodes '+m.counts.nodes+' · Relations '+m.counts.edges+' · References '+m.counts.refs+' · Files '+f.length+'items';
+    FL.innerHTML=''; f.forEach(function(x){var b=el('button','bt',esc(x.name)); b.type='button'; b.onclick=function(){dlText(x.text,x.name);}; FL.appendChild(b);});}
+  root.querySelector('.zip').onclick=function(){download(makeZip(buildPackage(scope)),'kg_'+META.number+'_'+scope+'.zip');};
+  info();
+}
+function init(){addCss(); var a=$id('kg-mount'),b=$id('export-mount'); if(a)mountIndex(a); if(b)mountExport(b);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init); else init();
+return {download:download,buildPackage:buildPackage,makeZip:makeZip,toJsonLd:toJsonLd,toTurtle:toTurtle,toBib:toBib,toRis:toRis};
+})();
+
+</script>
+<!-- /lab-kg:script -->
+</body></html>
