@@ -335,6 +335,8 @@ def build(P, out_path):
     ALT = json.load(open(altf, encoding='utf-8')) if os.path.exists(altf) else {}
     if has_cover:
         body = body.replace('<header class="hero" id="top">', '<header class="hero" id="top"><figure class="cover"><img src="cover/cover_1600.webp" width="1600" height="900" alt="%s" fetchpriority="high"></figure>' % esc(ALT.get('cover', P['title'].split(' — ')[0] + ' 표지: 연구실 무대 위 주판봇과 초파리 연구원의 만담')), 1)
+    if os.path.exists(os.path.join(folder, 'cover', 'scene_blueprint_1200.webp')):
+        body = body.replace('<div class="panel" id="pb">', '<figure class="scene"><img src="cover/scene_blueprint_1200.webp" width="1200" height="800" loading="lazy" alt="%s"></figure><div class="panel" id="pb">' % esc(ALT.get('blueprint', '설계도 검토 장면')), 1)
     if os.path.exists(os.path.join(folder, 'cover', 'scene_duel_1200.webp')):
         body = body.replace('<div class="duel" id="duelbox">', '<figure class="scene"><img src="cover/scene_duel_1200.webp" width="1200" height="800" loading="lazy" alt="%s"></figure><div class="duel" id="duelbox">' % esc(ALT.get('duel', '대결 장면: 주판봇과 초파리 연구원이 퀴즈 무대에서 맞서고 박사가 심판을 본다')), 1)
     head_meta = [
