@@ -15,10 +15,10 @@
 | 번호 | 페이지 | 특허 이름 | 번호·상태 | 날짜 |
 |---|---|---|---|---|
 | 01 | [기사가 되는 공시, 버려지는 공시](01_stock_article_robot/index.html) | 주식 기사 생성 장치 및 방법 | 등록특허 10-2135712 | 출원 2017-12-29 · 등록 2020-07-14 |
-| 02 | [뉴스 반응으로 코인의 흔들림을 읽다](02_crypto_robot_journalism/index.html) | 로봇 저널리즘을 이용한 암호 화폐의 분석 뉴스 콘텐츠 서비스 시스템과 그 서비스 방법 | 공개특허 10-2019-0134874 | 출원 2018-04-30 · 공개 2019-12-05 |
+| 02 | [뉴스 반응으로 코인의 흔들림을 읽다](02_crypto_robot_journalism/index.html) | 로봇 저널리즘을 이용한 암호 화폐의 분석 뉴스 콘텐츠 서비스 시스템과 그 서비스 방법 | 등록특허 10-2618473 | 출원 2018-04-30 · 등록 2023-12-21 |
 | 03 | [블록체인 마을의 야간 경비원](03_blockchain_anomaly/index.html) | 블록체인 데이터의 모니터링을 통한 이상징후 탐지시스템 및 방법 | 등록특허 10-2555652 | 출원 2018-11-29 · 등록 2023-07-11 |
-| 04 | [햇빛 발전소가 알려 주는 폭염](04_solar_heatwave/index.html) | 태양광 데이터를 이용한 폭염피해 예측 시스템 및 방법 | 공개특허 10-2020-0064428 | 출원 2018-11-29 · 공개 2020-06-08 |
-| 05 | ["수출 급감"에 오르는 그래프는 안 돼요](05_image_recommend/index.html) | 이미지 추천 방법, 장치, 컴퓨터 판독 가능한 기록매체 및 컴퓨터 프로그램 | 공개특허 10-2022-0070170 | 출원 2021-05-10 · 공개 2022-05-30 |
+| 04 | [햇빛 발전소가 알려 주는 폭염](04_solar_heatwave/index.html) | 태양광 데이터를 이용한 폭염피해 예측 시스템 및 방법 | 등록특허 10-2486672 | 출원 2018-11-29 · 등록 2023-01-05 |
+| 05 | ["수출 급감"에 오르는 그래프는 안 돼요](05_image_recommend/index.html) | 이미지 추천 방법, 장치, 컴퓨터 판독 가능한 기록매체 및 컴퓨터 프로그램 | 등록특허 10-2666665 | 출원 2021-05-10 · 등록 2024-05-13 |
 
 특별 무대: [06 가상 제품 「로보 뉴스룸」](06_virtual_product_robonewsroom/index.html) — 특허 5건을 묶은 가상 서비스의 운영 대시보드와 설계도 3장(시스템 구성도·특허 대응표·머신러닝/딥러닝 설계도). 모델 자리마다 [딥러닝 설계도면 연구실 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/) 도면으로 연결됩니다.
 
@@ -64,7 +64,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## 알려 둘 것
 
-- 공개특허 3건은 **공개 공보 기준**으로 설명했습니다. 등록 여부 등 현재 상태는 KIPRIS에서 확인하세요.
+- 다섯 건 모두 **등록특허**입니다. 본문 설명은 명세서를, 청구항 지도는 등록 청구항을 따랐습니다(02·04·05는 공개 공보 명세서와 등록 청구항을 함께 참고).
 - 페이지 속 회사·코인·거래소·도시·기사 제목과 숫자는 원문에 적힌 통계(04번 [0046])를 빼고 모두 가상입니다. 투자 권유나 법률 의견이 아닙니다.
 - 공보에 적힌 발명자 주소 등 개인 정보는 옮기지 않았습니다.
 - 표지·대결 장면 그림은 `python3 tools/gen_images.py`(OpenAI GPT 이미지 API, `OPENAI_API_KEY` 필요)로 만들고, `python3 tools/build.py && python3 tools/meta_build.py`로 페이지에 반영합니다. 지시문은 폴더마다 `IMG_spec.md`에 있습니다.
@@ -86,10 +86,10 @@ This repository introduces, in plain terms using the **lab explainer skill (ai-l
 | No. | Page | Patent title | Number · status | Dates |
 |---|---|---|---|---|
 | 01 | [Disclosures that become articles, disclosures that get tossed](01_stock_article_robot/index.en.html) | Apparatus and method for generating stock articles | Registered patent 10-2135712 | Filed 2017-12-29 · registered 2020-07-14 |
-| 02 | [Reading coin swings from news reactions](02_crypto_robot_journalism/index.en.html) | System and method for a cryptocurrency analysis news content service using robot journalism | Published application 10-2019-0134874 | Filed 2018-04-30 · published 2019-12-05 |
+| 02 | [Reading coin swings from news reactions](02_crypto_robot_journalism/index.en.html) | System and method for a cryptocurrency analysis news content service using robot journalism | Registered patent 10-2618473 | Filed 2018-04-30 · registered 2023-12-21 |
 | 03 | [The night guard of Blockchain Village](03_blockchain_anomaly/index.en.html) | System and method for detecting anomalies by monitoring blockchain data | Registered patent 10-2555652 | Filed 2018-11-29 · registered 2023-07-11 |
-| 04 | [Heat waves told by solar power plants](04_solar_heatwave/index.en.html) | System and method for predicting heat wave damage using solar data | Published application 10-2020-0064428 | Filed 2018-11-29 · published 2020-06-08 |
-| 05 | [No rising graphs for "exports plunge"](05_image_recommend/index.en.html) | Image recommendation method, apparatus, computer-readable recording medium and computer program | Published application 10-2022-0070170 | Filed 2021-05-10 · published 2022-05-30 |
+| 04 | [Heat waves told by solar power plants](04_solar_heatwave/index.en.html) | System and method for predicting heat wave damage using solar data | Registered patent 10-2486672 | Filed 2018-11-29 · registered 2023-01-05 |
+| 05 | [No rising graphs for "exports plunge"](05_image_recommend/index.en.html) | Image recommendation method, apparatus, computer-readable recording medium and computer program | Registered patent 10-2666665 | Filed 2021-05-10 · registered 2024-05-13 |
 
 Special stage: [06 Fictional product “Robo Newsroom”](06_virtual_product_robonewsroom/index.en.html) — an operations dashboard and three blueprints (system diagram, patent mapping table, machine learning/deep learning blueprint) for a fictional service that bundles 5 patents. Each model slot links to a drawing in [Deep Learning Blueprint Lab 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/).
 
@@ -135,7 +135,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## Notes
 
-- The 3 published applications are explained **based on their publication gazettes**. Check KIPRIS for their current status, such as whether they've been registered.
+- All five are **registered patents**. Explanations follow the specifications and claim maps follow the registered claims (for 02, 04 and 05, the published specification and the registered claims were read together).
 - All companies, coins, exchanges, cities, headlines and numbers on these pages are fictional, except the statistics quoted in the original text (04 [0046]). This is not investment advice or a legal opinion.
 - Personal information listed in the gazettes, such as inventors' addresses, has not been reproduced.
 - Cover and Showdown scene images are generated with `python3 tools/gen_images.py` (OpenAI GPT image API, requires `OPENAI_API_KEY`) and applied to the pages with `python3 tools/build.py && python3 tools/meta_build.py`. The prompts are in `IMG_spec.md` in each folder.
@@ -157,10 +157,10 @@ Written by Ahn Sangsun (https://adminmrobo.github.io/who_am_i/who_am_i.html) · 
 | 编号 | 页面 | 专利名称 | 编号·状态 | 日期 |
 |---|---|---|---|---|
 | 01 | [成为文章的公告，被丢弃的公告](01_stock_article_robot/index.zh.html) | 股票文章生成装置及方法 | 授权专利 10-2135712 | 申请 2017-12-29 · 授权 2020-07-14 |
-| 02 | [用新闻反应读懂加密货币的波动](02_crypto_robot_journalism/index.zh.html) | 利用机器人新闻的加密货币分析新闻内容服务系统及其服务方法 | 公开专利 10-2019-0134874 | 申请 2018-04-30 · 公开 2019-12-05 |
+| 02 | [用新闻反应读懂加密货币的波动](02_crypto_robot_journalism/index.zh.html) | 利用机器人新闻的加密货币分析新闻内容服务系统及其服务方法 | 授权专利 10-2618473 | 申请 2018-04-30 · 授权 2023-12-21 |
 | 03 | [区块链村的夜间守卫](03_blockchain_anomaly/index.zh.html) | 通过监控区块链数据的异常征兆检测系统及方法 | 授权专利 10-2555652 | 申请 2018-11-29 · 授权 2023-07-11 |
-| 04 | [太阳能电站告诉你的热浪](04_solar_heatwave/index.zh.html) | 利用太阳能数据的热浪受害预测系统及方法 | 公开专利 10-2020-0064428 | 申请 2018-11-29 · 公开 2020-06-08 |
-| 05 | [“出口骤减”可不能配上升的图表](05_image_recommend/index.zh.html) | 图像推荐方法、装置、计算机可读记录介质及计算机程序 | 公开专利 10-2022-0070170 | 申请 2021-05-10 · 公开 2022-05-30 |
+| 04 | [太阳能电站告诉你的热浪](04_solar_heatwave/index.zh.html) | 利用太阳能数据的热浪受害预测系统及方法 | 授权专利 10-2486672 | 申请 2018-11-29 · 授权 2023-01-05 |
+| 05 | [“出口骤减”可不能配上升的图表](05_image_recommend/index.zh.html) | 图像推荐方法、装置、计算机可读记录介质及计算机程序 | 授权专利 10-2666665 | 申请 2021-05-10 · 授权 2024-05-13 |
 
 特别舞台：[06 虚拟产品「Robo新闻室」](06_virtual_product_robonewsroom/index.zh.html) —— 合并5项专利的虚拟服务的运营仪表盘与三张设计图（系统构成图·专利对应表·机器学习/深度学习设计图）。每个模型位置都连接到[深度学习设计图纸研究室 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/)的图纸。
 
@@ -206,7 +206,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## 须知
 
-- 3项公开专利按**公开公报**进行说明。是否授权等当前状态请在 KIPRIS 确认。
+- 五项全部是**授权专利**。正文说明依据说明书，权利要求地图依据授权权利要求（02·04·05 同时参考了公开公报说明书和授权权利要求）。
 - 页面中的公司、加密货币、交易所、城市、文章标题和数字，除原文所载统计（04号 [0046]）外均为虚拟。不构成投资建议或法律意见。
 - 未转载公报中所载发明人地址等个人信息。
 - 封面·对决场景图片用 `python3 tools/gen_images.py`（OpenAI GPT 图像 API，需要 `OPENAI_API_KEY`）生成，并用 `python3 tools/build.py && python3 tools/meta_build.py` 反映到页面上。指令文本在各文件夹的 `IMG_spec.md` 中。
@@ -228,10 +228,10 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 | 番号 | ページ | 特許の名称 | 番号・状態 | 日付 |
 |---|---|---|---|---|
 | 01 | [記事になる公示、捨てられる公示](01_stock_article_robot/index.ja.html) | 株式記事生成装置及び方法 | 登録特許 10-2135712 | 出願 2017-12-29 · 登録 2020-07-14 |
-| 02 | [ニュースの反応でコインの揺れを読む](02_crypto_robot_journalism/index.ja.html) | ロボットジャーナリズムを用いた暗号通貨の分析ニュースコンテンツサービスシステム及びそのサービス方法 | 公開特許 10-2019-0134874 | 出願 2018-04-30 · 公開 2019-12-05 |
+| 02 | [ニュースの反応でコインの揺れを読む](02_crypto_robot_journalism/index.ja.html) | ロボットジャーナリズムを用いた暗号通貨の分析ニュースコンテンツサービスシステム及びそのサービス方法 | 登録特許 10-2618473 | 出願 2018-04-30 · 登録 2023-12-21 |
 | 03 | [ブロックチェーン村の夜間警備員](03_blockchain_anomaly/index.ja.html) | ブロックチェーンデータのモニタリングによる異常兆候検知システム及び方法 | 登録特許 10-2555652 | 出願 2018-11-29 · 登録 2023-07-11 |
-| 04 | [太陽光発電所が知らせる猛暑](04_solar_heatwave/index.ja.html) | 太陽光データを用いた猛暑被害予測システム及び方法 | 公開特許 10-2020-0064428 | 出願 2018-11-29 · 公開 2020-06-08 |
-| 05 | [「輸出急減」に上がるグラフはダメです](05_image_recommend/index.ja.html) | 画像推薦方法、装置、コンピュータ読み取り可能な記録媒体及びコンピュータプログラム | 公開特許 10-2022-0070170 | 出願 2021-05-10 · 公開 2022-05-30 |
+| 04 | [太陽光発電所が知らせる猛暑](04_solar_heatwave/index.ja.html) | 太陽光データを用いた猛暑被害予測システム及び方法 | 登録特許 10-2486672 | 出願 2018-11-29 · 登録 2023-01-05 |
+| 05 | [「輸出急減」に上がるグラフはダメです](05_image_recommend/index.ja.html) | 画像推薦方法、装置、コンピュータ読み取り可能な記録媒体及びコンピュータプログラム | 登録特許 10-2666665 | 出願 2021-05-10 · 登録 2024-05-13 |
 
 特別ステージ：[06 架空の製品「ロボ・ニュースルーム」](06_virtual_product_robonewsroom/index.ja.html) — 特許5件をまとめた架空サービスの運用ダッシュボードと設計図3枚（システム構成図・特許対応表・機械学習/ディープラーニング設計図）。モデルの場所ごとに[ディープラーニング設計図面研究室01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/)の図面へつながります。
 
@@ -277,7 +277,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## お知らせ
 
-- 公開特許3件は**公開公報に基づいて**説明しました。登録の有無など現在の状態はKIPRISで確認してください。
+- 5件すべて**登録特許**です。本文の説明は明細書に、請求項マップは登録請求項に従いました（02・04・05は公開公報の明細書と登録請求項をあわせて参照）。
 - ページ内の会社・コイン・取引所・都市・記事タイトルと数字は、原文に記載された統計（04番 [0046]）を除き、すべて架空です。投資の勧誘や法的意見ではありません。
 - 公報に記載された発明者の住所などの個人情報は転載していません。
 - 表紙・対決場面の画像は `python3 tools/gen_images.py`（OpenAI GPT画像API、`OPENAI_API_KEY` が必要）で作成し、`python3 tools/build.py && python3 tools/meta_build.py` でページに反映します。指示文はフォルダごとの `IMG_spec.md` にあります。
@@ -299,10 +299,10 @@ Doktor (Ahn Sangsun) yakka oʻzi yoki M-Robo kompaniyasi tadqiqotchilari vakili 
 | Raqam | Sahifa | Patent nomi | Raqam·holat | Sana |
 |---|---|---|---|---|
 | 01 | [Maqolaga aylanadigan eʼlon va tashlab yuboriladigan eʼlon](01_stock_article_robot/index.uz.html) | Aksiya maqolasi yaratish qurilmasi va usuli | Roʻyxatdan oʻtgan patent 10-2135712 | Ariza 2017-12-29 · roʻyxatdan oʻtgan 2020-07-14 |
-| 02 | [Yangiliklarga munosabat orqali kripto tebranishini oʻqish](02_crypto_robot_journalism/index.uz.html) | Robot jurnalistikadan foydalangan holda kriptovalyuta tahliliy yangiliklar kontenti xizmati tizimi va uning xizmat koʻrsatish usuli | Eʼlon qilingan patent 10-2019-0134874 | Ariza 2018-04-30 · eʼlon qilingan 2019-12-05 |
+| 02 | [Yangiliklarga munosabat orqali kripto tebranishini oʻqish](02_crypto_robot_journalism/index.uz.html) | Robot jurnalistikadan foydalangan holda kriptovalyuta tahliliy yangiliklar kontenti xizmati tizimi va uning xizmat koʻrsatish usuli | Roʻyxatdan oʻtgan patent 10-2618473 | Ariza 2018-04-30 · roʻyxatdan oʻtgan 2023-12-21 |
 | 03 | [Blokcheyn mahallasining tungi qoʻriqchisi](03_blockchain_anomaly/index.uz.html) | Blokcheyn maʼlumotlarini monitoring qilish orqali anomaliya belgilarini aniqlash tizimi va usuli | Roʻyxatdan oʻtgan patent 10-2555652 | Ariza 2018-11-29 · roʻyxatdan oʻtgan 2023-07-11 |
-| 04 | [Quyosh elektr stansiyasi xabar beradigan jazirama](04_solar_heatwave/index.uz.html) | Quyosh energiyasi maʼlumotlaridan foydalangan holda jazirama zararini bashorat qilish tizimi va usuli | Eʼlon qilingan patent 10-2020-0064428 | Ariza 2018-11-29 · eʼlon qilingan 2020-06-08 |
-| 05 | ["Eksport keskin kamaydi" sarlavhasiga koʻtarilayotgan grafik toʻgʻri kelmaydi](05_image_recommend/index.uz.html) | Rasm tavsiya qilish usuli, qurilmasi, kompyuter oʻqiy oladigan yozuv vositasi va kompyuter dasturi | Eʼlon qilingan patent 10-2022-0070170 | Ariza 2021-05-10 · eʼlon qilingan 2022-05-30 |
+| 04 | [Quyosh elektr stansiyasi xabar beradigan jazirama](04_solar_heatwave/index.uz.html) | Quyosh energiyasi maʼlumotlaridan foydalangan holda jazirama zararini bashorat qilish tizimi va usuli | Roʻyxatdan oʻtgan patent 10-2486672 | Ariza 2018-11-29 · roʻyxatdan oʻtgan 2023-01-05 |
+| 05 | ["Eksport keskin kamaydi" sarlavhasiga koʻtarilayotgan grafik toʻgʻri kelmaydi](05_image_recommend/index.uz.html) | Rasm tavsiya qilish usuli, qurilmasi, kompyuter oʻqiy oladigan yozuv vositasi va kompyuter dasturi | Roʻyxatdan oʻtgan patent 10-2666665 | Ariza 2021-05-10 · roʻyxatdan oʻtgan 2024-05-13 |
 
 Maxsus sahna: [06 «Robo Newsroom» virtual mahsuloti](06_virtual_product_robonewsroom/index.uz.html) — 5 ta patentni birlashtirgan virtual xizmatning boshqaruv dashbordi va 3 ta chizma (tizim tuzilishi chizmasi · patent moslik jadvali · mashinali oʻrganish/chuqur oʻrganish chizmasi). Har bir model oʻrni [Chuqur oʻrganish chizmalari laboratoriyasi 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/) chizmalariga bogʻlangan.
 
@@ -348,7 +348,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## Eslatmalar
 
-- Eʼlon qilingan 3 ta patent **eʼlon byulleteni asosida** tushuntirilgan. Roʻyxatdan oʻtgan-oʻtmagani kabi hozirgi holatini KIPRIS orqali tekshiring.
+- Beshtasi ham **roʻyxatga olingan patent**. Izoh tavsifnomaga, talablar xaritasi roʻyxatga olingan talablarga asoslangan (02, 04 va 05 uchun eʼlon byulletenidagi tavsifnoma va roʻyxatga olingan talablar birga koʻrib chiqilgan).
 - Sahifalardagi kompaniyalar, koinlar, birjalar, shaharlar, maqola sarlavhalari va raqamlar asl matnda keltirilgan statistikadan (04 [0046]) tashqari hammasi virtual. Bu investitsiya tavsiyasi yoki yuridik xulosa emas.
 - Byulletenda koʻrsatilgan ixtirochi manzili kabi shaxsiy maʼlumotlar koʻchirilmagan.
 - Muqova va Bellashuv sahnalari rasmlari `python3 tools/gen_images.py` (OpenAI GPT image API, `OPENAI_API_KEY` kerak) bilan yaratiladi va `python3 tools/build.py && python3 tools/meta_build.py` bilan sahifalarga qoʻshiladi. Koʻrsatmalar har bir papkadagi `IMG_spec.md` faylida.
@@ -370,10 +370,10 @@ Matn · Ahn Sangsun (https://adminmrobo.github.io/who_am_i/who_am_i.html) · M-R
 | № | Страница | Название патента | Номер · статус | Даты |
 |---|---|---|---|---|
 | 01 | [Раскрытия, которые становятся статьями, и раскрытия, которые отбрасываются](01_stock_article_robot/index.ru.html) | Устройство и способ генерации биржевых статей | Зарегистрированный патент 10-2135712 | Заявка 2017-12-29 · регистрация 2020-07-14 |
-| 02 | [Читаем колебания монеты по реакции на новости](02_crypto_robot_journalism/index.ru.html) | Система сервиса аналитического новостного контента о криптовалютах с использованием робожурналистики и способ предоставления этого сервиса | Опубликованная заявка 10-2019-0134874 | Заявка 2018-04-30 · публикация 2019-12-05 |
+| 02 | [Читаем колебания монеты по реакции на новости](02_crypto_robot_journalism/index.ru.html) | Система сервиса аналитического новостного контента о криптовалютах с использованием робожурналистики и способ предоставления этого сервиса | Зарегистрированный патент 10-2618473 | Заявка 2018-04-30 · регистрация 2023-12-21 |
 | 03 | [Ночной сторож блокчейн-деревни](03_blockchain_anomaly/index.ru.html) | Система и способ обнаружения признаков аномалий посредством мониторинга данных блокчейна | Зарегистрированный патент 10-2555652 | Заявка 2018-11-29 · регистрация 2023-07-11 |
-| 04 | [Жара, о которой предупреждает солнечная электростанция](04_solar_heatwave/index.ru.html) | Система и способ прогнозирования ущерба от жары с использованием данных солнечной генерации | Опубликованная заявка 10-2020-0064428 | Заявка 2018-11-29 · публикация 2020-06-08 |
-| 05 | [К «резкому спаду экспорта» растущий график не подходит](05_image_recommend/index.ru.html) | Способ и устройство рекомендации изображений, машиночитаемый носитель записи и компьютерная программа | Опубликованная заявка 10-2022-0070170 | Заявка 2021-05-10 · публикация 2022-05-30 |
+| 04 | [Жара, о которой предупреждает солнечная электростанция](04_solar_heatwave/index.ru.html) | Система и способ прогнозирования ущерба от жары с использованием данных солнечной генерации | Зарегистрированный патент 10-2486672 | Заявка 2018-11-29 · регистрация 2023-01-05 |
+| 05 | [К «резкому спаду экспорта» растущий график не подходит](05_image_recommend/index.ru.html) | Способ и устройство рекомендации изображений, машиночитаемый носитель записи и компьютерная программа | Зарегистрированный патент 10-2666665 | Заявка 2021-05-10 · регистрация 2024-05-13 |
 
 Специальная сцена: [06 Вымышленный продукт «Робо Ньюсрум»](06_virtual_product_robonewsroom/index.ru.html) — панель управления вымышленного сервиса, объединяющего 5 патентов, и 3 чертежа (схема системы, таблица соответствия патентам, чертёж машинного/глубокого обучения). Каждое место для модели связано с чертежом [Лаборатории чертежей глубокого обучения 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/).
 
@@ -419,7 +419,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## Примечания
 
-- 3 опубликованные заявки описаны **по официальным публикациям заявок**. Текущий статус, в том числе факт регистрации, проверяйте в KIPRIS.
+- Все пять — **зарегистрированные патенты**. Пояснения следуют описаниям, карты формулы — зарегистрированной формуле (для 02, 04 и 05 описание из публикации заявки сверено с зарегистрированной формулой).
 - Компании, монеты, биржи, города, заголовки статей и числа на страницах вымышлены, кроме статистики, приведённой в тексте патента (04 [0046]). Это не инвестиционная рекомендация и не юридическое заключение.
 - Личные данные из публикаций, например адреса изобретателей, не переносились.
 - Картинки обложек и сцен Поединка создаются командой `python3 tools/gen_images.py` (OpenAI GPT image API, нужен `OPENAI_API_KEY`) и вносятся в страницы командой `python3 tools/build.py && python3 tools/meta_build.py`. Инструкции к картинкам лежат в каждой папке в `IMG_spec.md`.
@@ -441,10 +441,10 @@ Kho lưu trữ giới thiệu dễ hiểu, bằng **kỹ năng giải thích ph�
 | Số | Trang | Tên sáng chế | Số·trạng thái | Ngày |
 |---|---|---|---|---|
 | 01 | [Công bố thành bài báo, công bố bị bỏ đi](01_stock_article_robot/index.vi.html) | Thiết bị và phương pháp tạo bài báo chứng khoán | Sáng chế đã đăng ký 10-2135712 | Nộp đơn 2017-12-29 · đăng ký 2020-07-14 |
-| 02 | [Đọc độ dao động của coin qua phản ứng tin tức](02_crypto_robot_journalism/index.vi.html) | Hệ thống dịch vụ nội dung tin tức phân tích tiền mã hóa sử dụng báo chí robot và phương pháp dịch vụ đó | Sáng chế đã công bố 10-2019-0134874 | Nộp đơn 2018-04-30 · công bố 2019-12-05 |
+| 02 | [Đọc độ dao động của coin qua phản ứng tin tức](02_crypto_robot_journalism/index.vi.html) | Hệ thống dịch vụ nội dung tin tức phân tích tiền mã hóa sử dụng báo chí robot và phương pháp dịch vụ đó | Sáng chế đã đăng ký 10-2618473 | Nộp đơn 2018-04-30 · đăng ký 2023-12-21 |
 | 03 | [Người bảo vệ ca đêm của làng blockchain](03_blockchain_anomaly/index.vi.html) | Hệ thống và phương pháp phát hiện dấu hiệu bất thường thông qua giám sát dữ liệu blockchain | Sáng chế đã đăng ký 10-2555652 | Nộp đơn 2018-11-29 · đăng ký 2023-07-11 |
-| 04 | [Nắng nóng được nhà máy điện mặt trời báo trước](04_solar_heatwave/index.vi.html) | Hệ thống và phương pháp dự báo thiệt hại do nắng nóng sử dụng dữ liệu điện mặt trời | Sáng chế đã công bố 10-2020-0064428 | Nộp đơn 2018-11-29 · công bố 2020-06-08 |
-| 05 | ["Xuất khẩu giảm mạnh" mà gắn biểu đồ đi lên là không được](05_image_recommend/index.vi.html) | Phương pháp, thiết bị đề xuất hình ảnh, phương tiện ghi đọc được bằng máy tính và chương trình máy tính | Sáng chế đã công bố 10-2022-0070170 | Nộp đơn 2021-05-10 · công bố 2022-05-30 |
+| 04 | [Nắng nóng được nhà máy điện mặt trời báo trước](04_solar_heatwave/index.vi.html) | Hệ thống và phương pháp dự báo thiệt hại do nắng nóng sử dụng dữ liệu điện mặt trời | Sáng chế đã đăng ký 10-2486672 | Nộp đơn 2018-11-29 · đăng ký 2023-01-05 |
+| 05 | ["Xuất khẩu giảm mạnh" mà gắn biểu đồ đi lên là không được](05_image_recommend/index.vi.html) | Phương pháp, thiết bị đề xuất hình ảnh, phương tiện ghi đọc được bằng máy tính và chương trình máy tính | Sáng chế đã đăng ký 10-2666665 | Nộp đơn 2021-05-10 · đăng ký 2024-05-13 |
 
 Sân khấu đặc biệt: [06 Sản phẩm giả định «Robo Newsroom»](06_virtual_product_robonewsroom/index.vi.html) — bảng điều khiển vận hành và 3 bản thiết kế (sơ đồ cấu trúc hệ thống·bảng đối chiếu sáng chế·bản thiết kế học máy/học sâu) của dịch vụ giả định gộp 5 bằng sáng chế. Mỗi vị trí mô hình đều liên kết tới bản vẽ của [Phòng thí nghiệm bản vẽ thiết kế học sâu 01](https://adminmrobo.github.io/deep_learning_model_design_lab_01/).
 
@@ -490,7 +490,7 @@ python3 tools/meta_build.py     # 목차·README·그림 명세서
 
 ## Lưu ý
 
-- 3 sáng chế đã công bố được giải thích **theo công báo công bố**. Tình trạng hiện tại như đã được đăng ký hay chưa, hãy kiểm tra trên KIPRIS.
+- Cả năm đều là **bằng sáng chế đã cấp**. Phần giải thích theo bản mô tả, bản đồ yêu cầu bảo hộ theo yêu cầu đã cấp bằng (với 02, 04 và 05, đã đối chiếu bản mô tả trong công báo công bố với yêu cầu đã cấp bằng).
 - Tên công ty·coin·sàn giao dịch·thành phố·tiêu đề bài báo và số liệu trong trang đều là giả định, trừ số liệu thống kê ghi trong văn bản gốc (số 04 [0046]). Đây không phải lời khuyên đầu tư hay ý kiến pháp lý.
 - Không đưa vào các thông tin cá nhân như địa chỉ nhà sáng chế ghi trong công báo.
 - Ảnh bìa·cảnh Đối đầu được tạo bằng `python3 tools/gen_images.py` (OpenAI GPT image API, cần `OPENAI_API_KEY`), và đưa vào trang bằng `python3 tools/build.py && python3 tools/meta_build.py`. Câu lệnh mô tả ảnh nằm trong `IMG_spec.md` ở từng thư mục.

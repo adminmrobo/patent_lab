@@ -126,8 +126,8 @@ input[type=range]{accent-color:var(--gfp);width:150px}
 :focus-visible{outline:3px solid #e8b100;outline-offset:2px}
 .cwrap{overflow-x:auto;margin:8px 0}canvas.wide{display:block;width:100%;min-width:680px;background:#fff;border:1px solid var(--rule);border-radius:10px;touch-action:pan-y}
 .stage canvas.wide{min-width:0}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.kpi{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .kpi.g b{color:var(--gfp)}.kpi.m b{color:var(--stain)}.kpi.r b{color:var(--eye)}.kpi.a b{color:var(--amber)}
 .insight{background:#fff;border-left:4px solid var(--info);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:15px;min-height:1.8em}
 .say{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
@@ -195,7 +195,7 @@ figure.cover,figure.scene{margin:0 0 16px}figure.cover img,figure.scene img{widt
 .mono{font-variant-numeric:tabular-nums}
 footer{border-top:1px solid var(--rule);margin-top:60px;padding:24px 0 60px;color:var(--muted);font-size:14px}
 .spacer{height:10px}
-@media(max-width:860px){.wm,.pair,.twocol{grid-template-columns:1fr}.cast{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.wm,.pair,.twocol{grid-template-columns:1fr}.cast{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cast{grid-template-columns:1fr}main{padding:0 14px}section.level{padding:32px 0;margin-top:32px}.say img.who{width:52px;height:52px;flex-basis:52px}.duelhead img{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -356,7 +356,7 @@ def build(P, out_path):
     nav = ''.join('<a href="#%s">%s</a>' % (a, b) for a, b in P['nav'])
     foot = ('<footer><p>글 · %s (<a href="%s">%s</a>) · %s</p>'
             '<p>%s</p><p class="note">캐릭터 그림: 연구실 캐릭터 팩 lab4 1.4 · 동작 팩 fight 1.2 (adminmrobo/fruitfly-lab-expressions). '
-            '이 페이지의 숫자 예시는 설명용 모형이며 실제 데이터·투자 권유·법률 의견이 아닙니다. 특허의 권리 범위와 현재 상태는 특허청 공보와 KIPRIS에서 확인하세요.</p>'
+            '이 페이지의 숫자 예시는 설명용 모형이며 실제 데이터·투자 권유·법률 의견이 아닙니다. 특허의 권리 범위는 등록 공보와 전문가 의견을 따르세요.</p>'
             '<p><a href="../index.html">← 특허 연구실 목차</a></p></footer>') % (AUTHOR, AUTHOR_SITE, AUTHOR_SITE, AFFIL, esc(P['footnote']))
     doc = '''<!DOCTYPE html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
